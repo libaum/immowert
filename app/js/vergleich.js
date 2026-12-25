@@ -20,7 +20,7 @@ function zeige(){
  const a=art(),v={},miss=[],bad=[],inv={},geb=a!=='preise'&&$('nurGeb').checked;
  $('b-preise').hidden=a!=='preise';$('b-faktor').hidden=a==='preise';$('b-boden').hidden=!geb;
  for(const k of['wf','fakw'])$('f-'+k).hidden=a!=='flaeche';for(const k of['miete','fakm'])$('f-'+k).hidden=a!=='miete';
- const zu=k=>!$(k).closest('[hidden]');
+ const zu=k=>!$(k).closest('#g-form [hidden]');
  TXT.forEach(k=>v[k]=zu(k)?num($(k).value,DEZ.has(k)):null);
  const need={jahr:'Jahr des Stichtags'};
  if(a==='flaeche')Object.assign(need,{wf:'Wohnfläche',fakw:'Vergleichsfaktor'});

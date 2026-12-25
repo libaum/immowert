@@ -20,8 +20,8 @@ with sync_playwright() as p:
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
     t = page.inner_text
-    page.goto(f"http://127.0.0.1:{server.server_port}/#vergleichswert")
-    page.wait_for_function("document.querySelector('#g-big').textContent.includes('€')")
+    page.goto(f"http://127.0.0.1:{server.server_port}/"); page.click("label:has(#w-etw)"); page.click("label:has(#w-ja)"); page.click("#w-weiter")
+    page.wait_for_selector("#mv", state="visible")
     assert t("#g-big") == "278.424 €" and "Beispielwerte" in t("#g-msg"), t("#g-big")
     if bilder:
         page.screenshot(path=bilder / "vergleich.png", full_page=True)
@@ -51,6 +51,12 @@ with sync_playwright() as p:
     assert t("#dwert") == "256.000 €" and "Vergleichswertverfahren" in t("#dproj") and "3.200 €" in t("#dinhalt"), t("#dinhalt")
     if bilder: page.screenshot(path=bilder / "vergleich-details.png", full_page=True)
     page.click("#dbear"); assert page.evaluate("location.hash") == "#vergleichswert"
+
+    # Neu laden auf einer anderen Seite darf den gespeicherten Wert nicht löschen
+    for h in ("faelle", "bewerten"):
+        page.evaluate(f"location.hash='{h}'"); page.reload(); page.click("#v-p")
+        assert "256.000 €, Vergleichswert" in t("#projekte"), t("#projekte")
+    page.click("#projekte button:text-is('Bearbeiten')"); page.wait_for_selector("#mv", state="visible")
 
     # Vergleichspreise: Durchschnitt, ein Preis warnt, neu laden behält alles
     page.click("label:has(#g-t-preise)"); page.fill("#g-p1", "300.000"); assert "angreifbar" in t("#g-mittel")

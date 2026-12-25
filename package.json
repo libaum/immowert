@@ -1,0 +1,15 @@
+{
+  "name": "immobilienbewertung",
+  "private": true,
+  "version": "0.7.0",
+  "type": "module",
+  "scripts": {
+    "server": "python3 -m http.server 8000 --bind 127.0.0.1 --directory app",
+    "test": "node tests/pruefe_tabellen.mjs && node --test tests/*.test.mjs",
+    "dev": "tauri dev",
+    "build": "tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.1"
+  }
+}

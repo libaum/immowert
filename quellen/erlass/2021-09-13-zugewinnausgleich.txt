@@ -1,0 +1,605 @@
+Gleich lautende Erlasse der Länder v. 13.09.2021, S 3700, Abschnitt 1 zu § 5 Abs. 1 ErbStG. Text aus https://datenbank.nwb.de/Dokument/871948/
+
+Nach
+§ 5 Absatz 1
+ErbStG gilt im Fall des Todes eines Ehegatten oder
+Lebenspartners der Betrag nicht als Erwerb von Todes wegen, den der überlebende
+Ehegatte oder Lebenspartner als Zugewinnausgleich nach
+§ 1371 Absatz 2 des
+Bürgerlichen Gesetzbuchs (BGB) hätte geltend machen können (fiktive
+Ausgleichsforderung), wenn er nicht Erbe geworden wäre und ihm auch kein
+Vermächtnis zustünde.
+Der fiktive Zugewinn und die daraus
+zu errechnende fiktive Ausgleichsforderung werden nach den bürgerlich-rechtlich
+maßgebenden Verkehrswerten des Anfangs- und des Endvermögens des Erblassers und
+des überlebenden Ehegatten oder Lebenspartners ermittelt, und zwar unabhängig
+davon, ob für das maßgebende Endvermögen, zu dem auch das im Nachlass
+vorhandene Vermögen gehört, Steuerbefreiungen gewährt werden.
+Neu geregelt wurde:
+Da die erbschaftsteuerrechtlich
+maßgebende Bemessungsgrundlage des erworbenen Nachlassvermögens wegen
+Steuerbefreiungen in erheblichem Umfang gemindert sein kann, wird durch den
+neuen Satz 6 in
+§ 5 Absatz 1
+ErbStG auch die fiktive Ausgleichsforderung des
+überlebenden Ehegatten oder Lebenspartners gemindert. Die Minderung wird nach
+der folgenden Formel berechnet:
+Dabei sind:
+Tabelle in neuem Fenster öffnenBstfr =
+| Betrag, der
+nicht als Erwerb im Sinne des
+§ 3 ErbStG
+gilt,
+|
+AF
+fik =
+| fiktive
+Ausgleichsforderung,
+|
+EV =
+| Endvermögen des
+Erblassers,
+|
+EVstfr =
+| der von der
+Steuer befreite Teil des Endvermögens des Erblassers.
+|
+Hierfür wird der um den Wert des
+steuerbefreiten Vermögens geminderte Steuerwert des Endvermögens des Erblassers
+ins Verhältnis zum ungeminderten Steuerwert des Endvermögens gesetzt und mit
+der sich nach
+§ 1371 Absatz 2
+BGB ergebenden fiktiven Ausgleichsforderung multipliziert.
+Zu berücksichtigen sind dabei ausschließlich die auf den überlebenden Ehegatten
+oder Lebenspartner entfallenden Steuerbefreiungen. Soweit daneben von anderen
+Erwerbern Steuerbefreiungen in Anspruch genommen werden, bleiben diese bei der
+Berechnung nach
+§ 5 Absatz
+1 Satz 6 ErbStG unberücksichtigt. Die Begrenzung der
+fiktiven Ausgleichsforderung nach
+§ 5 Absatz
+1 Satz 5 ErbStG ist bei der Berechnung nach
+§ 5 Absatz
+1 Satz 6 ErbStG zu berücksichtigen.
+Wird dem überlebenden Ehegatten
+oder Lebenspartner die auf begünstigtes Vermögen im Sinne des
+§ 13b Absatz 2
+ErbStG entfallende Steuer nach
+§ 28a Absatz 1
+ErbStG erlassen, so wird die Ausgleichsforderung nicht
+nach
+§ 5 Absatz
+1 Satz 6 ErbStG gemindert.
+Beispiel
+1:Die Eheleute lebten im Güterstand
+der Zugewinngemeinschaft. Der Ehemann (Erblasser) starb am
+10. Januar
+2021, seine Ehefrau ist Alleinerbin. Der Nachlass besteht aus
+Kapitalvermögen mit einem Wert von 900 000 EUR sowie dem gemeinsam mit der
+Ehefrau bewohnten Einfamilienhaus (Steuerwert = Verkehrswert 600 000 EUR). Der
+Grundbesitz befand sich im Alleineigentum des Erblassers. Ein im Zusammenhang
+mit der Anschaffung des Grundstücks aufgenommener Kredit valutierte am Tag des
+Todes des Erblassers noch mit 200 000 EUR. Aufgrund des Todes des Erblassers
+erhält die Ehefrau eine Witwenrente aus der gesetzlichen Rentenversicherung
+(Kapitalwert 300 000 EUR).
+Die Ehefrau erzielte während der
+Ehe einen Zugewinn von 200 000 EUR. Der Zugewinn des Erblassers beträgt 1 200
+000 EUR.
+Lösung:
+Für den Erwerb durch die Ehefrau
+ergibt sich nach Steuerwerten folgender Vermögensanfall:
+Tabelle in neuem Fenster öffnenKapitalvermögen
+| 900 000
+EUR
+|
+Grundstück
+| + 600 000
+EUR
+|
+Steuerbefreiung für das
+Einfamilienhaus
+Tabelle in neuem Fenster öffnen(Familienheim
+nach
+§ 13
+Absatz 1 Nummer 4b ErbStG)
+| ./. 600 000 EUR
+|
+Vermögensanfall vor Schuldenabzug
+| 900 000
+EUR
+|
+Kürzung des Schuldenabzugs
+(Schulden nach
+§ 10 Absatz
+6 Satz 1 ErbStG nicht abzugsfähig, soweit sie in
+wirtschaftlichem Zusammenhang mit steuerbefreiten Gegenständen
+stehen):
+Tabelle in neuem Fenster öffnenSchuld im
+Zusammenhang mit dem Familienheim
+| 200 000
+EUR
+|
+Davon abziehbar:
+(Schuld x Wert des Gegenstands
+nach Abzug der Steuerbefreiung: Wert des Gegenstands vor Abzug der
+Steuerbefreiung)
+Tabelle in neuem Fenster öffnen200 000 EUR x
+0 EUR: 600 000 EUR =
+| 0 EUR
+./. 0 EUR
+|
+Bereicherung der
+Ehefrau:
+Tabelle in neuem Fenster öffnenVermögensanfall nach Schuldenabzug
+| 900 000
+EUR
+|
+Pauschbetrag für
+Erbfallkosten
+Tabelle in neuem Fenster öffnen(§ 10 Absatz 5 Nummer 3 Satz 2
+ErbStG)
+| ./. 10 300 EUR
+|
+Bereicherung
+der Ehefrau
+| 889 700
+EUR
+|
+Ermittlung der fiktiven
+Ausgleichsforderung (§ 5 Absatz 1 Satz 1 ErbStG):
+Tabelle in neuem Fenster öffnenZugewinn des
+Erblassers
+| 1 200 000
+EUR
+|
+Zugewinn der
+Ehefrau
+| ./. 200 000 EUR
+|
+Positiver
+Unterschiedsbetrag
+| 1 000 000
+EUR
+|
+Fiktive Ausgleichsforderung der
+Ehefrau:
+Tabelle in neuem Fenster öffnen1/2 x 1 000
+000 EUR =
+| 500 000
+EUR
+|
+Neue Regelung - Minderung der
+fiktiven Ausgleichsforderung (§ 5 Absatz 1 Satz 6
+ErbStG):
+Die fiktive Ausgleichsforderung
+ist unter Berücksichtigung der der Ehefrau zu gewährenden Steuerbefreiungen zu
+mindern.
+Der Wert des Endvermögens des
+Erblassers beträgt:
+Tabelle in neuem Fenster öffnenKapitalvermögen
+| 900 000
+EUR
+|
+Grundstück
+| + 600 000
+EUR
+|
+Schuld im
+Zusammenhang mit dem Familienheim
+| ./. 200 000 EUR
+|
+Endvermögen
+| 1 300 000
+EUR
+|
+Der um den Wert des
+steuerbefreiten Vermögens geminderte Wert des
+Endvermögens beträgt:
+Tabelle in neuem Fenster öffnenEndvermögen
+| 1 300 000
+EUR
+|
+Steuerbefreiung Familienheim
+| ./. 600 000
+EUR
+|
+Nicht abziehbare Schuld im
+Zusammenhang
+Tabelle in neuem Fenster öffnenmit dem
+Familienheim
+| + 200 000 EUR
+|
+Geminderter
+Wert des Endvermögens
+| 900 000
+EUR
+|
+Die geminderte fiktive
+Ausgleichsforderung der Ehefrau beträgt:
+Tabelle in neuem Fenster öffnen500 000 EUR x
+900 000 EUR: 1 300 000 EUR =
+| 346 154
+EUR
+|
+Berechnung des steuerpflichtigen
+Erwerbs durch die Ehefrau:
+Tabelle in neuem Fenster öffnenBereicherung
+| 889 700
+EUR
+|
+Geminderte
+fiktive Ausgleichforderung (§ 5 Absatz 1 Satz 6
+ErbStG)
+| ./. 346 154
+EUR
+|
+Persönlicher
+Freibetrag der Ehefrau (§ 16 Absatz 1 Nummer 1
+ErbStG)
+| ./. 500 000
+EUR
+|
+Versorgungsfreibetrag der Ehefrau (§ 17 Absatz 1 Satz 1
+ErbStG)
+| 256 000
+EUR
+|
+|
+Kürzung um
+Witwenrente (§ 17 Absatz 1 Satz 2
+ErbStG)
+| ./ 256 000 EUR
+|
+|
+| 0 EUR
+| ./ 0 EUR
+|
+Steuerpflichtiger Erwerb durch die Ehefrau (abgerundet nach
+§ 10 Absatz
+1 Satz 6 ErbStG)
+| 43 500
+EUR
+|
+Die Witwenrente aus der
+gesetzlichen Rentenversicherung unterliegt nicht der Besteuerung (siehe
+R E 3.5 Absatz 1 ErbStR). Sie mindert den
+Versorgungsfreibetrag (§ 17
+Absatz 1 ErbStG) der Ehefrau.
+Beispiel
+2:Die Eheleute lebten im Güterstand
+der Zugewinngemeinschaft. Der Ehemann (Erblasser) ist verstorben, sein Sohn ist
+Alleinerbe. Die Ehefrau des Erblassers erhält als Vermächtnis Kapitalvermögen
+(500 000 EUR) und ein mit einem Einfamilienhaus bebautes Grundstück des
+Ehemanns (600 000 EUR). Das Einfamilienhaus wurde von den Eheleuten zu eigenen
+Wohnzwecken genutzt und wird nach dem Tod des Ehemanns weiterhin von der
+Ehefrau bewohnt. Den Pflichtteil macht die Ehefrau nicht geltend. Darüber
+hinaus hatte der Erblasser Betriebsvermögen (900 000 EUR). Der Pauschbetrag für
+Erbfallkosten wird in voller Höhe beim Alleinerben berücksichtigt.
+Das Anfangsvermögen beider
+Eheleute betrug 0 EUR. Die Steuerwerte der Vermögensgegenstände des Nachlasses
+des Erblassers entsprechen den Verkehrswerten.
+Tabelle in neuem Fenster öffnen
+| Erblasser
+| Ehefrau
+|
+Endvermögen
+|
+|
+|
+Kapitalvermögen
+| 500 000
+EUR
+| 840 000
+EUR
+|
+Grundstück
+| + 600 000
+EUR
+|
+|
+Betriebsvermögen
+| + 900 000
+EUR
+|
+|
+Summe
+| 2 000 000
+EUR
+| 840 000
+EUR
+|
+Die Ehefrau erzielte während der
+Ehe einen Zugewinn von 840 000 EUR. Der Zugewinn des Erblassers beträgt 2 000
+000 EUR.
+Lösung:
+Für den Erwerb durch die Ehefrau
+ergibt sich folgender Vermögensanfall:
+Tabelle in neuem Fenster öffnenKapitalvermögen
+| 500 000
+EUR
+|
+Grundstück
+| + 600 000
+EUR
+|
+Steuerbefreiung für das
+Einfamilienhaus
+Tabelle in neuem Fenster öffnen(Familienheim
+nach
+§ 13
+Absatz 1 Nummer 4b ErbStG)
+| ./ 600 000 EUR
+|
+Vermögensanfall
+| 500 000
+EUR
+|
+Der Vermögensanfall entspricht
+der Bereicherung der Ehefrau.
+Ermittlung der fiktiven
+Ausgleichsforderung (§ 5 Absatz 1 Satz 1 ErbStG):
+Tabelle in neuem Fenster öffnenZugewinn des
+Erblassers
+| 2 000 000
+EUR
+|
+Zugewinn der
+Ehefrau
+| ./ 840 000 EUR
+|
+Positiver
+Unterschiedsbetrag
+| 1 160 000
+EUR
+|
+Fiktive Ausgleichsforderung der
+Ehefrau
+Tabelle in neuem Fenster öffnen1/2 x 1
+160 000 EUR =
+| 580 000
+EUR
+|
+Neue Regelung - Minderung der
+fiktiven Ausgleichsforderung (§ 5 Absatz 1 Satz 6 FrbStG):
+Für die Minderung der fiktiven
+Ausgleichsforderung sind allein die beim überlebenden Ehegatten anzuwendenden
+Steuerbefreiungen maßgebend. Auch hei der Verhältnisrechnung ist das
+Fndvermögen des verstorbenen Ehegatten nur um die dem überlebenden Ehegatten zu
+gewährenden Steuerbefreiungen zu kürzen. Ob im vorliegenden Beispielfall dem
+Sohn als Alleinerben ebenfalls Steuerbefreiungen - etwa hier für das
+Betriebsvermögen - zustehen, ist unbeachtlich.
+Der Wert des Endvermögens des
+Erblassers beträgt:
+Tabelle in neuem Fenster öffnenKapitalvermögen
+| 500 000
+EUR
+|
+Grundstück
+| + 600 000
+EUR
+|
+Betriebsvermögen
+| + 900 000 EUR
+|
+Endvermögen
+| 2 000 000
+EUR
+|
+Der um den Wert des
+steuerbefreiten Vermögens geminderte Wert des Endvermögens beträgt:
+Tabelle in neuem Fenster öffnenEndvermögen
+| 2 000 000
+EUR
+|
+Steuerbefreiung Familienheim
+| ./ 600 000 EUR
+|
+Geminderter
+Wert des Fndvermögens
+| 1 400 000
+EUR
+|
+Die geminderte fiktive
+Ausgleichsforderung der Ehefrau beträgt:
+Tabelle in neuem Fenster öffnen580 000 EUR x
+1 400 000 EUR: 2 000 000 EUR =
+| 406 000
+EUR
+|
+Tabelle in neuem Fenster öffnenBereicherung
+der Ehefrau
+| 500 000
+EUR
+|
+Geminderte
+fiktive Ausgleichsforderung (§ 5 Absatz 1 Satz 6
+ErbStG)
+| ./ 406 000 EUR
+|
+Bereicherung
+nach Anwendung des
+§ 5 Absatz 1
+ErbStG
+| 94000
+EUR
+|
+Wird eine Steuerbefreiung
+rückwirkend gemindert oder entfällt sie, z. B. für denkmalgeschützte
+Erwerbsgegenstände, für Familienheime oder für begünstigtes
+Unternehmensvermögen (§§
+13a bis
+13c ErbStG),
+so ist die Steuerfestsetzung zu ändern und dabei auch die von der Bereicherung
+abzuziehende fiktive Ausgleichsforderung neu zu berechnen. Dasselbe gilt für
+den Fall, dass eine Steuerbefreiung rückwirkend erhöht oder erstmals gewährt
+wird.
+Beispiel
+3:Wie Beispiel 1, jedoch veräußert
+die Ehefrau am
+1. Mai
+2025 das Einfamilienhaus und zieht in eine Mietwohnung um. Die
+Veräußerung und die damit einhergehende Aufgabe der Selbstnutzung innerhalb von
+zehn Jahren nach dem Erwerb von Todes wegen vom
+10. Januar
+2021 führen dazu, dass die Steuerbefreiung gemäß
+§ 13 Absatz 1 Nummer 4b Satz 5 ErbStG
+rückwirkend wegfällt. Für den Erwerb durch die Ehefrau vom
+10. Januar
+2021 ist die Berechnung des steuerpflichtigen Erwerbs wie folgt zu
+ändern.
+Lösung (Änderungen zur
+Lösung des Beispiels 1 sind kursiv dargestellt ):
+Für den Erwerb durch die Ehefrau
+ergibt sich nach Steuerwerten der folgende Vermögensanfall:
+Tabelle in neuem Fenster öffnenKapitalvermögen
+| 900 000
+EUR
+|
+Grundstück
+| + 600 000
+EUR
+|
+Steuerbefreiung für das
+Einfamilienhaus
+Tabelle in neuem Fenster öffnen(Familienheim
+nach
+§ 13
+Absatz 1 Nummer 4b ErbStG)
+| ./. 0 EUR
+|
+Vermögensanfall vor Schuldenabzug
+| 1
+500 000 EUR
+|
+Kürzung des Schuldenabzugs
+(Schulden nach
+§ 10 Absatz 6
+ErbStG nicht abzugsfähig, soweit sie in wirtschaftlichem
+Zusammenhang mit steuerbefreiten Gegenständen stehen):
+Tabelle in neuem Fenster öffnenSchuld im
+Zusammenhang mit dem Familienheim
+| 200 000
+EUR
+|
+Davon abziehbar:
+(Schuld x Wert des Gegenstands
+nach Abzug der Steuerbefreiung: Wert des Gegenstands vor Abzug der
+Steuerbefreiung)
+Tabelle in neuem Fenster öffnen200 000 EUR x
+600 000 EUR: 600 000 EUR =
+| 200 000 EUR
+| /
+200 000 EUR
+|
+Bereicherung der
+Ehefrau:
+Tabelle in neuem Fenster öffnenVermögensanfall nach Schuldenabzug
+| 1300 000 EUR
+|
+Pauschbetrag
+für Erbfallkosten
+|
+|
+(§ 10 Absatz 5 Nummer 3 Satz 2
+ErbStG)
+| ./. 10 300 EUR
+|
+Bereicherung
+der Ehefrau
+| 1
+289 700 EUR
+|
+Ermittlung der fiktiven
+Ausgleichsforderung der Ehefrau (§ 5 Absatz 1 Satz 1
+ErbStG):
+Tabelle in neuem Fenster öffnenZugewinn des
+Erblassers
+| 1 200 000
+EUR
+|
+Zugewinn der
+Ehefrau
+| ./. 200 000 EUR
+|
+Positiver
+Unterschiedsbetrag
+| 1 000 000
+EUR
+|
+Fiktive Ausgleichsforderung der
+Ehefrau
+Tabelle in neuem Fenster öffnen1/2 x 1 000
+000 EUR =
+| 500 000
+EUR
+|
+Neue Regelung -
+Geänderte Minderung der fiktiven Ausgleichsforderung der
+Ehefrau (§ 5 Absatz
+1 Satz 6 ErbStG):
+Die fiktive Ausgleichsforderung
+wäre unter Berücksichtigung der der Ehefrau zu gewährenden Steuerbefreiungen zu
+mindern.
+Der um den Wert des
+steuerbefreiten Vermögens geminderte Wert des Endvermögens beträgt:
+Tabelle in neuem Fenster öffnenEndvermögen
+| 1 300 000
+EUR
+|
+Steuerbefreiung Familienheim
+| /
+0 EUR
+|
+Tabelle in neuem Fenster öffnenGeänderter geminderter Wert des
+Endvermögens
+| 1
+300 000 EUR
+|
+Die
+geänderte fiktive Ausgleichsforderung der Ehefrau
+beträgt:
+Tabelle in neuem Fenster öffnen500 000 EUR x
+1 300 000 EUR : 1 300 000 EUR =
+| 500 000 EUR
+|
+Berechnung des steuerpflichtigen
+Erwerbs durch die Ehefrau:
+Tabelle in neuem Fenster öffnenBereicherung
+|
+| 1289 700 EUR
+|
+Geänderte fiktive Ausgleichforderung
+(§ 5 Absatz
+1 Satz 6 ErbStG)
+|
+| ./. 500 000 EUR
+|
+Persönlicher
+Freibetrag der Ehefrau (§ 16 Absatz 1 Nummer 1
+ErbStG)
+|
+| ./. 500 000
+EUR
+|
+Versorgungsfreibetrag der Ehefrau (§ 17 Absatz 1 Satz 1
+ErbStG)
+| 256 000
+EUR
+|
+|
+Kürzung um
+Witwenrente (§ 17 Absatz 1 Satz 2
+ErbStG)
+| ./. 256 000 EUR
+|
+|
+| 0 EUR
+| ./ 0 EUR
+|
+Steuerpflichtiger Erwerb durch die Ehefrau
+|
+| 289 700 EUR
+|
+2. Zu
+§ 10 Absatz
+1 Satz 3 ErbStG

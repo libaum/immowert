@@ -1,0 +1,19 @@
+[package]
+name = "immobilienbewertung"
+version = "0.7.0"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+tauri-plugin-dialog = "2"
+
+[features]
+# Nur für tests/test_programm.py, nie im ausgelieferten Programm
+selbsttest = []
+
+[profile.release]
+strip = true

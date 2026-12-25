@@ -1,0 +1,42 @@
+// Projekte und Einheiten: Speichern, Löschen, Sicherung. Start: node --test tests/*.test.mjs
+import test from 'node:test';
+import assert from 'node:assert/strict';
+const S = new Map(); let voll = false;
+globalThis.localStorage = {getItem: k => S.get(k) ?? null, removeItem: k => S.delete(k), setItem: (k, v) => { if (voll) throw new Error('quota'); S.set(k, v); }};
+const F = await import('../app/js/faelle.js');
+const leer = () => { voll = false; S.clear(); F._neuLaden(); };
+
+test('Ohne offene Einheit bleiben die bisherigen Speicherorte gültig', () => { leer();
+  S.set('sachwert-v2', '{"typ":"efh"}'); assert.equal(F.lies('s').typ, 'efh'); F.schreib('e', {art: 'miet'}); assert.ok(S.has('ertragswert-v1')); });
+test('Freie Eingaben werden verschoben, überleben den Neustart und stören andere Einheiten nicht', () => { leer();
+  F.schreib('s', {typ: 'etw', wf: '70'}); const p = F.neuesProjekt('Haus A'), a = F.uebernimm(p.id, 'Wohnung 1');
+  assert.equal(F.lies('s').wf, '70'); assert.ok(!S.has('sachwert-v2'));
+  const b = F.neueEinheit(p.id, 'Wohnung 2'); F.oeffne(b.id); assert.equal(F.lies('s'), null); F.schreib('s', {typ: 'etw', wf: '50'}); F.ergebnis('s', 100);
+  F._neuLaden(); assert.equal(F.offen().e.name, 'Wohnung 2'); assert.equal(F.projekte()[0].einheiten[0].s.wf, '70'); assert.equal(F.projekte()[0].einheiten[1].erg.s, 100); });
+test('Neue Einheit übernimmt nur gemeinsame Angaben', () => { leer();
+  const p = F.neuesProjekt('H'), a = F.neueEinheit(p.id, 'A'); F.oeffne(a.id); F.schreib('s', {typ: 'etw', jahr: '2024', bau: '1980', gf: '800', brw: '300', mn: '1.000', mz: '120', wf: '70', gm: '18', mod: [true]});
+  const b = F.neueEinheit(p.id, 'B', a.id); assert.deepEqual(b.s, {typ: 'etw', jahr: '2024', bau: '1980', gf: '800', brw: '300', mn: '1.000', mod: [true]});
+  b.s.mod[0] = false; assert.equal(a.s.mod[0], true); });
+test('Löschen lässt sich rückgängig machen, auch bei offener Einheit', () => { leer();
+  const p = F.neuesProjekt('H'), a = F.neueEinheit(p.id, 'A'); F.neueEinheit(p.id, 'B'); F.oeffne(a.id);
+  const z = F.loesche(a.id); assert.equal(F.offen(), null); assert.equal(p.einheiten.length, 1); z(); assert.equal(F.offen().e.name, 'A'); assert.equal(p.einheiten[0].name, 'A');
+  const q = F.loesche(p.id); assert.equal(F.projekte().length, 0); q(); assert.equal(F.projekte()[0].einheiten.length, 2); });
+test('Sicherung: hin und zurück, ohne Vorhandenes zu überschreiben', () => { leer();
+  const p = F.neuesProjekt('H'), a = F.neueEinheit(p.id, 'A'); F.oeffne(a.id); F.schreib('b', {code: '4.1'}); const t = F.ausgabe();
+  assert.equal(F.einlesen(t), 1); assert.equal(F.projekte().length, 2); assert.equal(F.projekte()[1].einheiten[0].b.code, '4.1'); assert.notEqual(F.projekte()[1].einheiten[0].id, a.id); assert.equal(F.offen().e.id, a.id);
+  for (const x of ['{}', '[]', 'null', 'x']) assert.throws(() => F.einlesen(x));
+  assert.equal(F.einlesen('{"art":"immobilienbewertung-sicherung","projekte":[null,{"name":5,"einheiten":[null,{"s":"x","erg":{"s":"<b>"}}]}]}'), 1);
+  assert.deepEqual(F.projekte()[2].einheiten.map(e => [e.s, e.erg.s]), [[null, null], [null, null]]); });
+test('Voller Speicher verliert nichts', () => { leer();
+  F.schreib('s', {wf: '1'}); const p = F.neuesProjekt('H'); voll = true; assert.equal(F.schreib('s', {wf: '2'}), false); assert.equal(F.uebernimm(p.id, 'A'), null); voll = false; assert.equal(F.lies('s').wf, '1'); });
+test('Summe und Miteigentumsanteile', () => { leer();
+  const p = F.neuesProjekt('H'); for (const [w, mz] of [[100, '600'], [200, '500']]) { const e = F.neueEinheit(p.id); F.oeffne(e.id); F.schreib('s', {typ: 'etw', mz, mn: '1.000'}); F.ergebnis('s', w); }
+  const s = F.summe(p); assert.equal(s.berechnet, 300); assert.equal(s.nBescheid, 0); assert.equal(s.zuvielAnteil, true); });
+test('Familie gilt je Projekt, alte Fälle mit Familie in der Einheit werden übernommen', () => { leer();
+  const alt = {projekte: [{name: 'H', einheiten: [{id: 'aaaaaaaa-1', name: 'A', f: {stand: ''}}, {id: 'aaaaaaaa-2', name: 'B', f: {stand: 'zugewinn', kinder: [{id: 'k1'}], besitz: 'haelfte', nutzung: 'k1', schulden: '5'}}, {id: 'aaaaaaaa-3', name: 'C', f: {stand: 'ledig', nutzung: 'k1', besitz: 'allein'}}]}], offen: 'aaaaaaaa-1'};
+  S.set('faelle-v1', JSON.stringify(alt)); const f = F.lies('f'), [a, b, c] = F.projekte()[0].einheiten.map(e => e.id);
+  assert.equal(f.stand, 'zugewinn'); assert.equal(f.haeuser[b].besitz, 'haelfte'); assert.equal(f.haeuser[b].schulden, '5'); assert.equal(f.haeuser[b].nutzung, 'k1'); assert.equal(f.haeuser[c].nutzung, 'andere'); assert.equal(f.haeuser[a], undefined);
+  F.schreib('f', f); F._neuLaden(); assert.deepEqual(F.projekte()[0].einheiten.map(e => e.id), [a, b, c]); assert.equal(F.lies('f').haeuser[b].besitz, 'haelfte');
+  F.einlesen(F.ausgabe()); const n = F.projekte()[1]; assert.notEqual(n.einheiten[1].id, b); assert.equal(n.f.haeuser[n.einheiten[1].id].besitz, 'haelfte'); });
+test('Doppelte Kennungen im Speicher werden getrennt', () => { leer();
+  S.set('faelle-v1', JSON.stringify({projekte: [{einheiten: [{id: 'gleich-12345'}, {id: 'gleich-12345'}]}]})); const [a, b] = F.projekte()[0].einheiten; assert.notEqual(a.id, b.id); });

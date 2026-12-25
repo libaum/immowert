@@ -1,0 +1,7 @@
+* text=auto eol=lf
+quellen/** -text
+app/lesen/** -text
+*.woff2 binary
+*.png binary
+*.ico binary
+*.icns binary

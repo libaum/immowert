@@ -1,0 +1,18 @@
+{
+  "2023": {
+    "baupreisindex": {"wohnen": 164.0, "uebrige": 166.9},
+    "verbraucherpreisindex": {"oktober2001": 81.6, "oktoberVorjahr": 122.2}
+  },
+  "2024": {
+    "baupreisindex": {"wohnen": 177.9, "uebrige": 181.3},
+    "verbraucherpreisindex": {"oktober2001": 77.1, "oktoberVorjahr": 117.8}
+  },
+  "2025": {
+    "baupreisindex": {"wohnen": 183.3, "uebrige": 186.7},
+    "verbraucherpreisindex": {"oktober2001": 77.1, "oktoberVorjahr": 120.2}
+  },
+  "2026": {
+    "baupreisindex": {"wohnen": 189.1, "uebrige": 192.9},
+    "verbraucherpreisindex": {"oktober2001": 77.1, "oktoberVorjahr": 123.0}
+  }
+}

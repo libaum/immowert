@@ -6,7 +6,8 @@ Eine Codebasis für beide Systeme: Entwickelt, angezeigt und debuggt wird unter 
 
 ## Stand
 - Reines HTML/CSS/JS mit ES-Modulen, kein Build-Schritt. Braucht einen lokalen Server: `python3 -m http.server 8000 --bind 127.0.0.1 --directory app`, dann http://127.0.0.1:8000 (Doppelklick auf `app/index.html` geht nicht).
-- Drei Reiter: „Bewerten“, „Bescheid prüfen“, „Fälle“. „Bewerten“ (`#bewerten`) fragt nach der Immobilie und öffnet das Verfahren nach § 182 BewG.
+- Reiter „Verschenken“ (`#schenken`): vererben, verschenken und verschenken mit Nießbrauch im Vergleich, mit PDF. `app/js/schenken.js` (rein, `schenken()`), `app/js/schenken-ui.js` (IDs mit `y-`, gespeichert unter `y`). Tests: `tests/test_schenken.py`.
+- Vier Reiter: „Bewerten“, „Bescheid prüfen“, „Verschenken“, „Fälle“. „Bewerten“ (`#bewerten`) fragt nach der Immobilie und öffnet das Verfahren nach § 182 BewG.
 - Formular „Vergleichswert“ (`#vergleichswert`): Vergleichspreise oder Vergleichsfaktoren, Stichtage ab 2023.
 - Formular „Sachwert“ (`#rechner`): Gebäudearten 1.01 bis 18.2, Stichtage ab 2023.
 - Formular „Ertragswert“ (`#ertragswert`): Mietwohn-, gemischt genutzte und Geschäftsgrundstücke, Stichtage ab 2023.

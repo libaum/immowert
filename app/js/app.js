@@ -224,9 +224,9 @@ $('ueber').onclick=()=>{const b=zahlB(),c=b.code,t=c[0]==='4'?'etw':+c[0]>4?'son
  if(t==='etw'){s.wart=c;s.wf=T(b.wf??(b.bgf?Math.round(b.bgf/1.55*1000)/1000:null))}else s.bgf=T(b.bgf);
  if(t==='son')s.sart=c;else if(t!=='etw'){const x=+c[2];s.kel=x<2?'1':'0';s.ges=String(x%2);s.dach=c[3]}
  vorher=read();fill(s);$('clear').textContent='Rückgängig';sicht('r');location.hash='rechner';scrollTo(0,0)};
-const SICHT={w:'bewerten',p:'faelle',d:'einheit',v:'vergleichswert',r:'rechner',e:'ertragswert',b:'bescheid',x:'erbschaft'};
+const SICHT={w:'bewerten',p:'faelle',d:'einheit',v:'vergleichswert',r:'rechner',e:'ertragswert',b:'bescheid',y:'schenken',x:'erbschaft'};
 function sicht(v){for(const k in SICHT){$('h'+k).hidden=$('m'+k).hidden=k!==v;$('v-'+k)?.setAttribute('aria-pressed',k===v||k==='p'&&(v==='d'||v==='x')||k==='w'&&['v','r','e'].includes(v))}
- if(v==='b')pruefB();if(v!=='r')$('bar').hidden=true;if(v!=='e')$('e-bar').hidden=true;if(v!=='v')$('g-bar').hidden=true}
+ if(v==='b')pruefB();dispatchEvent(new CustomEvent('seite',{detail:v}));if(v!=='r')$('bar').hidden=true;if(v!=='e')$('e-bar').hidden=true;if(v!=='v')$('g-bar').hidden=true}
 const route=()=>sicht(Object.keys(SICHT).find(k=>'#'+SICHT[k]===location.hash)||'w');
 for(const k in SICHT)if($('v-'+k))$('v-'+k).onclick=()=>{location.hash=SICHT[k];sicht(k)};
 addEventListener('hashchange',route);

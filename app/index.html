@@ -18,21 +18,21 @@ a{color:inherit}:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 header{background:var(--mint);color:var(--mink);padding-block:clamp(24px,4vw,48px)}
 h1{font-size:clamp(28px,4.4vw,40px);text-wrap:balance}
 header p{margin-top:8px}
-#big,#e-big,#g-big,#dwert,#f-gesamt{font-size:clamp(52px,12vw,104px);letter-spacing:-.03em;margin-top:22px;font-variant-numeric:tabular-nums}
-#msg,#e-msg,#g-msg{font-weight:600}
+#big,#e-big,#g-big,#y-big,#dwert,#f-gesamt{font-size:clamp(52px,12vw,104px);letter-spacing:-.03em;margin-top:22px;font-variant-numeric:tabular-nums}
+#msg,#e-msg,#g-msg,#y-lage:not(:empty){font-weight:600}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 button{font:600 16px Inter,system-ui,sans-serif;min-height:44px;padding:8px 18px;border:2px solid currentColor;background:none;color:inherit;border-radius:4px;cursor:pointer}
 button.p{background:var(--mink);color:var(--mint);border-color:var(--mink)}button:disabled{opacity:.5;cursor:default}
-.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:460px;margin-bottom:14px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:620px;margin-bottom:14px}
 .fall{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin-bottom:24px;font-size:15px}.fall #fall{overflow-wrap:anywhere}
-@media(min-width:680px){.kopf{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}.kopf .tabs{flex:0 0 auto;grid-template-columns:repeat(3,auto);margin:0}.kopf .tabs button{padding-inline:12px}.kopf .fall{margin:0;flex-wrap:nowrap;justify-content:flex-end}.fall button{white-space:nowrap;flex:none}.fall #fall{text-align:right;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}}
+@media(min-width:680px){.kopf{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}.kopf .tabs{flex:0 0 auto;grid-template-columns:repeat(4,auto);margin:0}.kopf .tabs button{padding-inline:12px}.kopf .fall{margin:0;flex-wrap:nowrap;justify-content:flex-end}.fall button{white-space:nowrap;flex:none}.fall #fall{text-align:right;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}}
 @media(min-width:680px) and (max-width:839px){.fall.frei #fall{display:none}}
-@media(min-width:960px){.kopf .tabs{flex-basis:460px;grid-template-columns:repeat(3,minmax(0,1fr))}.kopf .tabs button{padding-inline:6px}}
-.fall button,.klein{min-height:36px;padding:4px 12px;font-size:15px;border-width:1px}.tabs button{border-radius:0;padding-inline:6px;hyphens:auto}.zur{margin:0 0 10px!important;font-size:15px}.zur a{display:inline-block;padding-block:6px;text-underline-offset:3px}.tabs button+button{margin-left:-2px}.tabs [aria-pressed=true]{background:var(--mink);color:var(--mint);border-color:var(--mink)}
+@media(min-width:960px){.kopf .tabs{flex-basis:620px;grid-template-columns:repeat(4,minmax(0,1fr))}.kopf .tabs button{padding-inline:6px}}
+.fall button,.klein{min-height:36px;padding:4px 12px;font-size:15px;border-width:1px}.tabs button{border-radius:0;padding-inline:6px;hyphens:auto}@media(max-width:480px){.tabs{grid-template-columns:1fr 1fr}.tabs button:nth-child(n+3){margin-top:-2px}.tabs button:nth-child(3){margin-left:0!important}}.direkt{margin-top:16px!important}.direkt a{display:inline-block;font-weight:600;padding:6px 0;margin-right:14px;text-underline-offset:3px}#y-big{font-size:clamp(34px,7vw,64px)}#y-wege summary{cursor:pointer;font-weight:600;padding:12px 0}#y-erg h3{font-size:16px;margin:20px 0 4px}#y-f-wohnflaeche{max-width:300px}.zur{margin:0 0 10px!important;font-size:15px}.zur a{display:inline-block;padding-block:6px;text-underline-offset:3px}.tabs button+button{margin-left:-2px}.tabs [aria-pressed=true]{background:var(--mink);color:var(--mint);border-color:var(--mink)}
 </style>
 <header><div class="w">
 <div class="kopf">
-<div class="tabs"><button type="button" id="v-w" aria-pressed="true">Bewerten</button><button type="button" id="v-b" aria-pressed="false">Bescheid prüfen</button><button type="button" id="v-p" aria-pressed="false">Fälle</button></div>
+<div class="tabs"><button type="button" id="v-w" aria-pressed="true">Bewerten</button><button type="button" id="v-b" aria-pressed="false">Bescheid prüfen</button><button type="button" id="v-y" aria-pressed="false">Verschenken</button><button type="button" id="v-p" aria-pressed="false">Fälle</button></div>
 <div class="fall"><span id="fall" role="status"></span><button type="button" id="fallneu">Als Fall speichern</button><button type="button" id="fallzu" hidden>Schließen</button></div>
 </div>
 <div id="hp" hidden>
@@ -58,6 +58,7 @@ button.p{background:var(--mink);color:var(--mint);border-color:var(--mink)}butto
 <div id="hw">
 <h1>Was für eine Immobilie ist es?</h1>
 <p id="w-text"></p>
+<p class="direkt">Direkt zu: <a href="#vergleichswert">Vergleichswert</a> <a href="#rechner">Sachwert</a> <a href="#ertragswert">Ertragswert</a></p>
 </div>
 <div id="hr" hidden>
 <p class="zur"><a href="#bewerten">Immobilienart ändern</a></p>
@@ -82,6 +83,13 @@ button.p{background:var(--mink);color:var(--mint);border-color:var(--mink)}butto
 <div id="e-big" class="num" aria-live="polite">–</div>
 <p id="e-msg"></p>
 <div class="btns"><button class="p" id="e-copy" type="button">Berechnung kopieren</button><button id="e-clear" type="button">Formular leeren</button><button id="e-demo" type="button">Beispielwerte</button></div>
+</div>
+<div id="hy" hidden>
+<h1>Verschenken oder vererben?</h1>
+<div id="y-big" class="num" aria-live="polite">–</div>
+<p id="y-msg"></p>
+<div class="btns"><button class="p" id="y-pdf" type="button">Als PDF speichern</button><button id="y-clear" type="button">Formular leeren</button><button id="y-demo" type="button">Beispielwerte</button></div>
+<p id="y-lage" role="status"></p>
 </div>
 <div id="hb" hidden>
 <h1>Bescheid prüfen</h1>
@@ -357,6 +365,27 @@ aside .n{font-size:15px;margin-top:16px}
 #mb li{margin-bottom:10px;max-width:70ch}
 #mb ul{padding-left:20px}
 </style>
+<main class="w" id="my" hidden>
+<form id="y-form" autocomplete="off">
+<section><h2>Immobilie</h2>
+<div class="g"><div class="f" id="y-f-wert"><label for="y-wert" id="y-l-wert">Wert der ganzen Immobilie</label><div class="u"><input type="text" inputmode="decimal" id="y-wert"><span>€</span></div><small id="y-h-wert"></small></div><div class="f"><label for="y-nutzung">Nutzung</label><select id="y-nutzung"><option value="miete">Zum Wohnen vermietet</option><option value="selbst">Selbst bewohnt</option><option value="andere">Gewerbe, Leerstand, anderes</option></select><small>Vermietete Wohnungen sind zu 10 % steuerfrei</small></div><div class="f" id="y-f-ertrag"><label for="y-ertrag" id="y-l-ertrag">Jahresmiete</label><div class="u"><input type="text" inputmode="decimal" id="y-ertrag"><span>€</span></div><small id="y-h-ertrag">Kaltmiete, bei Selbstnutzung die übliche Miete</small></div><div class="f" id="y-f-kosten"><label for="y-kosten" id="y-l-kosten">Kosten, die der Eigentümer trägt</label><div class="u"><input type="text" inputmode="decimal" id="y-kosten"><span>€</span></div><small id="y-h-kosten">Im Jahr, freiwillig. Mindert den Wert des Nießbrauchs</small></div><div class="f"><label for="y-jahr">Jahr der Schenkung</label><select id="y-jahr"></select></div></div>
+</section>
+<section><h2>Bisheriger Eigentümer</h2>
+<p class="sub">Alter und Geschlecht bestimmen, wie viel ein lebenslanger Nießbrauch wert ist.</p>
+<div class="g"><div class="f"><label for="y-geber">Wem gehört die Immobilie?</label><select id="y-geber"><option value="1">Einer Person</option><option value="2">Zwei Personen je zur Hälfte</option></select></div></div>
+<div class="g sp"><div class="f" id="y-f-alter1"><label for="y-alter1" id="y-l-alter1">Alter</label><input type="text" inputmode="numeric" id="y-alter1"><small id="y-h-alter1"></small></div><div class="f"><label for="y-g1">Geschlecht laut Sterbetafel</label><select id="y-g1"><option value="">Bitte wählen</option><option value="m">Männlich</option><option value="w">Weiblich</option></select></div></div>
+<div class="g sp" id="y-p2"><div class="f" id="y-f-alter2"><label for="y-alter2" id="y-l-alter2">Alter der zweiten Person</label><input type="text" inputmode="numeric" id="y-alter2"><small id="y-h-alter2"></small></div><div class="f"><label for="y-g2">Geschlecht laut Sterbetafel</label><select id="y-g2"><option value="">Bitte wählen</option><option value="m">Männlich</option><option value="w">Weiblich</option></select></div></div>
+</section>
+<section><h2>Wer bekommt sie?</h2>
+<div class="g"><div class="f"><label for="y-verw">Verhältnis zum Eigentümer</label><select id="y-verw"></select></div><div class="f"><label for="y-zahl">Wie viele Personen?</label><select id="y-zahl"></select></div><div class="f" id="y-f-rest"><label for="y-rest" id="y-l-rest">Weiteres Erbe dieser Personen</label><div class="u"><input type="text" inputmode="decimal" id="y-rest"><span>€</span></div><small id="y-h-rest">Alles zusammen, was sie später außerdem erben. Freiwillig</small></div></div>
+<label class="c sp" id="y-f-heim"><input type="checkbox" id="y-heim"><span>Das Kind würde nach dem Erbfall selbst einziehen</span></label>
+<div class="f" id="y-f-wohnflaeche"><label for="y-wohnflaeche" id="y-l-wohnflaeche">Wohnfläche</label><div class="u"><input type="text" inputmode="decimal" id="y-wohnflaeche"><span>m²</span></div><small id="y-h-wohnflaeche">Steuerfrei sind höchstens 200 m²</small></div>
+</section>
+<section id="y-wege"><h2>Rechenweg</h2><p class="sub" id="y-fuer"></p><div id="y-w-inhalt"></div></section>
+</form>
+<aside><h2>Steuer im Vergleich</h2><div id="y-erg"></div><div id="y-hin"></div>
+<p class="n">Quellen: <a href="https://www.gesetze-im-internet.de/erbstg_1974/__14.html">§ 14</a>, <a href="https://www.gesetze-im-internet.de/erbstg_1974/__16.html">§ 16</a>, <a href="https://www.gesetze-im-internet.de/erbstg_1974/__19.html">§ 19 ErbStG</a>, <a href="https://www.gesetze-im-internet.de/bewg/__14.html">§ 14 BewG</a></p>
+</aside></main>
 <main class="w" id="mb" hidden>
 <div class="links">
 <p class="sub">Das Einlesen läuft vollständig auf diesem Gerät, nichts wird verschickt. Vergleiche die Zahlen danach mit dem Papier und korrigiere Lesefehler. Prüfen lassen sich bisher nur Bescheide im Sachwertverfahren.</p>
@@ -490,4 +519,5 @@ dialog form{display:grid;gap:16px}dialog select,dialog input{width:100%}
 <script type="module" src="js/einstieg.js"></script>
 <script type="module" src="js/vergleich.js"></script>
 <script type="module" src="js/ertrag.js"></script>
+<script type="module" src="js/schenken-ui.js"></script>
 <script type="module" src="js/faelle-ui.js"></script></body></html>

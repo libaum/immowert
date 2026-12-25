@@ -5,7 +5,7 @@ Rechner für den Grundbesitzwert von Immobilien nach dem Bewertungsgesetz, etwa 
 **Ausprobieren:** https://libaum.github.io/immowert/
 
 - Vergleichswert, Sachwert und Ertragswert mit vollständigem Rechenweg, Stichtage ab 2023
-- Sachwert-Bescheid des Finanzamts Zeile für Zeile nachrechnen, auch aus Foto oder PDF
+- Sachwert-Bescheid des Finanzamts mit eigenen Angaben vergleichen und sehen, was jede Abweichung in Euro ausmacht, auch aus Foto oder PDF
 - Nießbrauch, Erbfolge und Erbschaftsteuer als Überschlag
 
 Alle Eingaben bleiben im Browser auf dem eigenen Gerät. Auch die Texterkennung läuft dort.

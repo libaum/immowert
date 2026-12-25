@@ -53,15 +53,16 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as tmp:
     zwei = t("#big")
     page.click("#v-b")
     assert not page.is_visible("#bdemo")  # Beispiel würde echte Zahlen überschreiben
+    page.click("#rechnung summary")
     for k, x in BESCHEID.items(): page.fill(f"#b-{k}", x)
     page.fill("#b-az", "12 E 34")
 
     # Neustart: alles noch da, Einheiten bleiben getrennt
     page.reload()
-    assert "Wohnung 2" in t("#fall") and "Abweichung" in t("#urteil") and v("#b-az") == "12 E 34"
+    assert "Wohnung 2" in t("#fall") and "€ zu hoch" in t("#urteil") and v("#b-az") == "12 E 34"
     page.click("#v-p")
     assert frei in t("#projekte") and zwei in t("#projekte") and "Summe berechnet" in t("#projekte")
-    page.click("summary"); bild("faelle")
+    page.click("#projekte summary"); bild("faelle")
     page.click("text=Details >> nth=0"); page.wait_for_selector("#md", state="visible")
     assert t("#dname") == "Wohnung 1" and t("#dwert") == frei and "80 m²" in t(".eck") and "Noch kein Bescheid" in t("#dinhalt")
     page.click("#dzur"); page.click("text=Details >> nth=1"); page.wait_for_function("document.getElementById('dname').textContent==='Wohnung 2'")
@@ -71,7 +72,7 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as tmp:
     with page.expect_download() as d: page.click("text=Prüfbericht als PDF")
     pdf = f"{bilder or tmp}/bericht.pdf"; d.value.save_as(pdf)
     text = subprocess.run(["pdftotext", "-layout", pdf, "-"], capture_output=True, text=True, check=True).stdout
-    for s in ("Prüfbericht zum Grundbesitzwert", "12 E 34", "1 Abweichung", "177,9", "183,3", "Rechenweg nach Gesetz", "§ 190 Abs. 3", "Einspruch", "Seite 1 von", "Außenwände"):
+    for s in ("Prüfbericht zum Grundbesitzwert", "12 E 34", "zu hoch", "1 weicht ab", "Abweichungen von den eigenen Angaben", "177,9", "183,3", "Rechenweg nach Gesetz", "§ 190 Abs. 3", "Einspruch", "Seite 1 von", "Außenwände"):
         assert s in text, s
     assert "?" not in text.replace("Stufen mit dem Zustand am Stichtag überein?", ""), [z for z in text.splitlines() if "?" in z]
 

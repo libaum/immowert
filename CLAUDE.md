@@ -10,11 +10,12 @@ Eine Codebasis für beide Systeme: Entwickelt, angezeigt und debuggt wird unter 
 - Formular „Vergleichswert“ (`#vergleichswert`): Vergleichspreise oder Vergleichsfaktoren, Stichtage ab 2023.
 - Formular „Sachwert“ (`#rechner`): Gebäudearten 1.01 bis 18.2, Stichtage ab 2023.
 - Formular „Ertragswert“ (`#ertragswert`): Mietwohn-, gemischt genutzte und Geschäftsgrundstücke, Stichtage ab 2023.
-- Reiter „Bescheid prüfen“: Zahlen eintippen oder aus Foto/PDF ablesen lassen (Texterkennung auf dem Gerät, ohne Internet), dann Zeile für Zeile nachrechnen.
+- Reiter „Bescheid prüfen“: Zahlen eintippen oder aus Foto/PDF ablesen lassen (Texterkennung auf dem Gerät, ohne Internet), dann mit eigenen Angaben vergleichen (nur Sachwertverfahren).
 - Reiter „Fälle“: Projekte mit Einheiten, Detailansicht mit Unterreitern (`#einheit`), Erbschaft je Projekt (`#erbschaft`), Vergleich, Summen, Sicherung als JSON. Prüfbericht als PDF im Reiter „Bescheid prüfen“.
 - `node --test tests/*.test.mjs`: Rechenkerne und Prüfung, mit amtlichen Beispielen aus dem Ländererlass und einem erfundenen Bescheid.
 - `tests/test_app.py`: Playwright-Test der Oberfläche.
 - `tests/test_faelle.py`: Fälle, Details, Sicherung und PDF in der Oberfläche. `tests/test_daten.py`: Fälle überleben Neustart und Update.
+- `tests/test_bescheid.py`: Vergleich des Bescheids mit eigenen Angaben.
 - `tests/test_einstieg.py`: jede Immobilienart führt zum richtigen Verfahren.
 - `tests/test_vergleich.py`: Vergleichswert in der Oberfläche, auch in Fällen und Erbschaft.
 - `tests/test_scan.py`: Texterkennung mit erfundenen Bescheiden (digitales PDF, Scan, schiefes Foto).
@@ -33,6 +34,7 @@ Eine Codebasis für beide Systeme: Entwickelt, angezeigt und debuggt wird unter 
 - `app/js/erbschaftsteuer.js` (Steuer für einen Erwerb) und `app/js/erbfolge.js` (Anteile nach BGB, Pflichtteil): reine Funktionen. Oberfläche: `erbschaftsteuer-ui.js` (Reiter „Schenkung“ in den Details, gespeichert unter `t`), `erbfolge-ui.js` (Erbschaft mit Familie und mehreren Häusern, unter `f` am Projekt, nicht an der Einheit; `f.haeuser` je Einheit-ID), `rechenweg.js` (Tabellen). `niessbrauch-ui.js` reicht Wert und Kapitalwert weiter.
 - `app/js/zugewinn.js`: `zugewinn()` (§ 5 Abs. 1 ErbStG), reine Funktion, geprüft an den Beispielen des Ländererlasses vom 13.09.2021. `app/js/kaufkraft.json`: BMF-Tabelle, jeden Februar ein Jahr ergänzen.
 - `app/js/format.js`: Zahlen lesen und formatieren.
+- `app/js/abgleich.js`: `abgleich(b, c)` setzt jede eigene Angabe einzeln in die Rechnung des Bescheids ein und liefert die Auswirkung in Euro. Eigene Angaben: IDs mit `c-`, gespeichert unter `c`, sonst aus der Sachwertberechnung derselben Einheit. Das ist der Kern des Reiters, die Rechenprüfung steht nur zugeklappt darunter.
 - `app/js/pruefung.js`: `pruefe(b)` bekommt Zahlen wie gedruckt (fehlend = null) und liefert je Zeile ok / ab / hi (stimmt, Abweichung, nachfragen).
 - `app/js/app.js`: Reiter, Sachwertformular, Bescheidprüfung, Einlesen von Scans. `app/js/ertrag.js`: Ertragswertformular (IDs mit `e-`).
 - Garagen zählen beim Baupreisindex zu den Gebäudearten 5.2 bis 18.2. Der Index kommt automatisch aus dem Jahr. Nur ohne amtlichen Wert fragt das Formular beide Indizes ab.

@@ -66,10 +66,11 @@ with sync_playwright() as p:
     page.reload()
     assert page.is_visible("#me")
 
-    # Bescheidprüfung: das Beispiel enthält einen falschen Baupreisindex
+    # Bescheidprüfung: das Beispiel weicht in drei Angaben von den eigenen ab
     page.click("#v-b")
     page.click("#bdemo")
-    assert "Abweichung" in page.inner_text("#urteil")
-    assert "ab" in page.get_attribute("#z-idx", "class").split()
+    assert "€ zu hoch" in page.inner_text("#urteil") and page.locator("#abw tr").count() == 3
+    page.click("#rechnung summary"); page.fill("#b-idx", "183,3")
+    assert "ab" in page.get_attribute("#z-idx", "class").split() and "Baupreisindex" in page.inner_text("#abw")
     assert not errors, errors
 print("Alle Tests bestanden")

@@ -14,7 +14,7 @@ let zurueck=null;
 function leiste(){const o=F.offen();$('fall').textContent=$('fall').title=o?`${o.e.name} · ${o.p.name}`:'Nicht gespeichert';$('fall').parentNode.classList.toggle('frei',!o);$('fallneu').hidden=!!o;$('fallzu').hidden=!o;
  // Beispielwerte würden echte Eingaben eines Falls überschreiben
  for(const i of['demo','e-demo','g-demo','bdemo'])$(i).hidden=!!o}
-function pruefung(b){if(!b)return'Kein Bescheid erfasst';const a=b.ab?`${b.ab} ${b.ab===1?'Abweichung':'Abweichungen'}`:b.soll!=null?'Keine Abweichung':'Prüfung unvollständig';return b.wert!=null?`${eu(b.wert)}, ${a}`:a}
+function pruefung(b){if(!b)return'Kein Bescheid erfasst';const a=b.mehr?`${eu(Math.abs(b.mehr))} zu ${b.mehr>0?'hoch':'niedrig'}`:b.ab?`${b.ab} ${b.ab===1?'Abweichung':'Abweichungen'}`:b.soll!=null?'Keine Abweichung':'Prüfung unvollständig';return b.wert!=null?`${eu(b.wert)}, ${a}`:a}
 
 function zeige(){leiste();if(location.hash==='#einheit')details();if(location.hash==='#erbschaft')erbschaft();const P=F.projekte(),o=F.offen();
  $('pleer').hidden=P.length>0;$('psichern').disabled=!P.length;
@@ -25,7 +25,7 @@ function zeige(){leiste();if(location.hash==='#einheit')details();if(location.ha
     return el('div',{className:'eh'+(auf?' auf':'')},
      el('input',{type:'text',value:e.name,maxLength:120,ariaLabel:'Name der Einheit',onchange:x=>{F.benenne(e,x.target.value);zeige()}}),
      el('dl',{},el('div',{},el('dt',{},'Berechnet'),el('dd',{},w!=null?`${eu(w)}, ${NAME[F.verfahren(e)]}`:'Noch unvollständig')),
-      el('div',{},el('dt',{},'Bescheid'),el('dd',{className:e.erg.b?.ab?'rot':''},pruefung(e.erg.b))),
+      el('div',{},el('dt',{},'Bescheid'),el('dd',{className:e.erg.b?.ab||e.erg.b?.mehr?'rot':''},pruefung(e.erg.b))),
       el('div',{},el('dt',{},'Geändert'),el('dd',{},datum(e.geaendert)))),
      el('div',{className:'btns'},el('button',{type:'button',className:auf?'':'p',on:()=>{if(!auf)F.oeffne(e.id);teil('u');gehe('einheit')}},'Details'),el('button',{type:'button',ariaLabel:`${e.name} bearbeiten`,on:()=>{if(!auf)F.oeffne(e.id);gehe(formular(e))}},'Bearbeiten'),
       el('button',{type:'button',ariaLabel:`${e.name} löschen`,on:()=>weg(e)},'Löschen')))}),

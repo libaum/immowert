@@ -13,6 +13,7 @@ Abgerufen am 25.12.2026. `node tests/pruefe_tabellen.mjs` vergleicht die Tabelle
 | `bewg/anlage_24.html` | Regelherstellungskosten, Wägungsanteile | https://www.gesetze-im-internet.de/bewg/anlage_24.html |
 | `bewg/anlage_25.html` | Wertzahlen | https://www.gesetze-im-internet.de/bewg/anlage_25.html |
 | `bewg/par_13.html` bis `par_16.html`, `anlage_9a.html` | Kapitalwert von Nutzungen, feste Laufzeit | https://www.gesetze-im-internet.de/bewg/ |
+| `ao/` | §§ 355, 367 AO: Einspruchsfrist, Änderung zum Nachteil | https://www.gesetze-im-internet.de/ao_1977/ |
 | `erbstg/` | §§ des ErbStG zu Befreiungen, Freibeträgen, Steuersätzen | https://www.gesetze-im-internet.de/erbstg_1974/ |
 | `bgb/` | Gesetzliche Erbfolge, Zugewinn im Todesfall, Pflichtteil | https://www.gesetze-im-internet.de/bgb/ |
 | `bmf/*lebenslaengliche-nutzung*.pdf` | BMF-Schreiben Vervielfältiger zu § 14 BewG, 2023 bis 2027 | 2027: bundesfinanzministerium.de, 2023 bis 2026: Kopien bei steuerschroeder.de |

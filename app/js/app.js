@@ -7,6 +7,7 @@ import {lies,schreib,ergebnis,offen,stand} from './faelle.js';
 import {bericht} from './bericht.js';
 import {sichereDatei,dateiname} from './sichern.js';
 import {pruefe} from './pruefung.js';
+import {abgleich,FEHLT} from './abgleich.js';
 import {num,de,eu,eu2,fr} from './format.js';
 
 const base={jahr:'2026',kel:'1',ges:'0',dach:'1',hf:'1',wart:'4.2',sart:'5.1'};
@@ -120,56 +121,96 @@ const seen=new IntersectionObserver(x=>{$('bar').hidden=x[0].isIntersecting||!$(
 // Formulare aus der offenen Einheit oder dem freien Bereich füllen. Neue Einheiten beginnen leer, freies Rechnen mit Beispielwerten.
 const start=()=>{const m=lies('m')||{};vorher=null;$('clear').textContent='Formular leeren';document.querySelectorAll('[name=all]').forEach(x=>x.checked=false);
  write(lies('s')||(offen()?{typ:'etw'}:demo('etw')));show();
- ctl?.abort();$('lage').textContent='';B=lies('b')||{};unsicher=lies('u')||[];$('b-obj').value=m.obj??'';$('b-az').value=m.az??'';zeigB()};
+ ctl?.abort();$('lage').textContent='';B=lies('b')||{};C=lies('c')||{};unsicher=lies('u')||[];$('b-obj').value=m.obj??'';$('b-az').value=m.az??'';zeigB()};
 
 /* ---------- Bescheidprüfung ---------- */
 let B={},unsicher=[],ctl=null;
-// Schlüssel, Beschriftung, Format (y Jahr/Code, n Zahl, e Euro, f Faktor)
-const ABS=[['Gebäude',[['code','Gebäudeart','y'],['jahr','Jahr des Stichtags','y'],['bau','Jahr der Bezugsfertigkeit','y'],['gnd','Gesamtnutzungsdauer (Jahre)','n'],['alter','Alter am Stichtag (Jahre)','n'],['rndg','Gewöhnliche Restnutzungsdauer (Jahre)','n'],['rndm','Mindestens 30 % (Jahre)','n'],['rnd','Angesetzte Restnutzungsdauer (Jahre)','n']]],
-['Ausstattung',[...PARTS.map((p,i)=>[`t${i}`,`${p[0]}, ${p[1]} %`,'t']),['rhk','Regelherstellungskosten je m²','e']]],
-['Gebäudesachwert',[['wf','Wohnfläche (m²)','n'],['bgf','Brutto-Grundfläche (m²)','n'],['idx','Baupreisindex','n'],['hk','Durchschnittliche Herstellungskosten','e'],['reg','Regionalfaktor','f'],['hkr','Regionalisierte Herstellungskosten','e'],['f','Alterswertminderungsfaktor','f'],['geb','Gebäudesachwert','e'],['gar','Garage oder weitere Gebäude','e']]],
-['Boden und Ergebnis',[['gf','Grundstücksfläche (m²)','n'],['brw','Bodenrichtwert (€/m²)','n'],['mz','Miteigentumsanteil, Zähler','n'],['mn','Miteigentumsanteil, Nenner','n'],['boden','Bodenwert (Anteil)','e'],['vor','Vorläufiger Sachwert','e'],['wz','Wertzahl oder Sachwertfaktor','f'],['wert','Grundbesitzwert','e']]]];
+// Schlüssel, Beschriftung, Format (y Jahr/Code, n Zahl, e Euro, f Faktor, t Bauteil). Gruppen mit „v“ haben daneben eine eigene Angabe
+const ABS=[['Bescheid',[['jahr','Jahr des Stichtags','y'],['wert','Grundbesitzwert','e']]],
+['Angaben vergleichen',[['code','Gebäudeart','y'],['bau','Baujahr','y'],['rnd','Restnutzungsdauer (Jahre)','n'],['wf','Wohnfläche (m²)','n'],['bgf','Brutto-Grundfläche (m²)','n'],['gf','Grundstücksfläche (m²)','n'],['brw','Bodenrichtwert (€/m²)','n'],['mz','Miteigentumsanteil, Zähler','n'],['mn','Miteigentumsanteil, Nenner','n'],['reg','Regionalfaktor','f'],['wz','Wertzahl oder Sachwertfaktor','f']],'v'],
+['Ausstattung',[...PARTS.map((p,i)=>[`t${i}`,`${p[0]}, ${p[1]} %`,'t']),['rhk','Kosten je m²','e']],'v'],
+['Rechnung des Finanzamts',[['gnd','Gesamtnutzungsdauer (Jahre)','n'],['alter','Alter am Stichtag (Jahre)','n'],['rndg','Gewöhnliche Restnutzungsdauer (Jahre)','n'],['rndm','Mindestens 30 % (Jahre)','n'],['idx','Baupreisindex','n'],['hk','Durchschnittliche Herstellungskosten','e'],['hkr','Regionalisierte Herstellungskosten','e'],['f','Alterswertminderungsfaktor','f'],['geb','Gebäudesachwert','e'],['gar','Garage oder weitere Gebäude','e'],['boden','Bodenwert (Anteil)','e'],['vor','Vorläufiger Sachwert','e']],'z']];
 const KEYS=ABS.flatMap(a=>a[1].flatMap(z=>z[2]==='t'?[z[0]+'r',z[0]+'b']:[z[0]]));
 const FAK=new Set(['reg','f','wz','code']);
-
-
-$('zeilen').innerHTML=ABS.map(a=>`<section><h2>${a[0]}</h2>${a[1].map(([k,l,f])=>`<div class="z" id="z-${k}"><label for="b-${f==='t'?k+'r':k}">${l}</label><span class="st"></span><div class="in"><input type="text" inputmode="decimal" id="b-${f==='t'?k+'r':k}">${f==='t'?`<input type="text" inputmode="decimal" id="b-${k}b" aria-label="${l}, Betrag">`:''}</div><span class="so"></span><span class="tx"></span></div>`).join('')}</section>`).join('');
+// Eigene Angaben, im Formular mit c-, gespeichert unter c: m Modernisierung, t0 bis t8 Stufe je Bauteil
+const EIG=['code','bau','m','wf','bgf','gf','brw','mz','mn','reg','wz',...PARTS.map((_,i)=>'t'+i)];
+const MODW=[['0','Unter 14 Punkte'],['14','14 bis 17 Punkte'],['18','Ab 18 Punkte']];
+const eigFeld=(k,l,f)=>{const id=k==='rnd'?'m':k,wahl=k==='rnd'?MODW:f==='t'?[1,2,3,4,5].map(n=>[String(n),'Stufe '+n]):null;
+ if(!EIG.includes(id))return'';
+ return wahl?`<select id="c-${id}" aria-label="Eigene Angabe: ${k==='rnd'?'Modernisierung':l}"><option value=""></option>${wahl.map(w=>`<option value="${w[0]}">${w[1]}</option>`).join('')}</select>`:`<input type="text" inputmode="decimal" id="c-${id}" aria-label="Eigene Angabe: ${l}">`};
+const zeileB=([k,l,f],v)=>`<div class="z${v?' vgl':''}" id="z-${k}"><label for="b-${f==='t'?k+'r':k}">${l}</label><span class="st"></span><div class="in"${v?' data-l="Bescheid"':''}><input type="text" inputmode="decimal" id="b-${f==='t'?k+'r':k}">${f==='t'?`<input type="text" inputmode="decimal" id="b-${k}b" aria-label="${l}, Betrag">`:''}</div>${v?`<div class="ei" data-l="Deine Angabe">${eigFeld(k,l,f)}</div>`:''}<span class="so"></span><span class="tx"></span></div>`;
+$('zeilen').innerHTML=ABS.filter(a=>a[2]!=='z').map(a=>`<section><h2>${a[0]}</h2>${a[2]?`<p class="sub">${a[0]==='Ausstattung'?'Je höher die Stufe, desto höher der Wert. Wähle, was am Stichtag eingebaut war.':'<span id="chin"></span>'}</p><div class="z vgl kopfz" aria-hidden="true"><span></span><b>Bescheid</b><b>Deine Angabe</b><b>Auswirkung</b></div>`:''}${a[1].map(z=>zeileB(z,!!a[2])).join('')}</section>`).join('');
+$('einzeln').innerHTML=ABS.find(a=>a[2]==='z')[1].map(z=>zeileB(z)).join('');
 PARTS.forEach((p,i)=>{$(`b-t${i}r`).placeholder='€/m²';$(`b-t${i}b`).placeholder='Betrag €'});
 const zahlB=()=>{const b={};KEYS.forEach(k=>{const r=String(B[k]??'').trim();b[k]=k==='code'?(r.replace(',','.')||null):num(r,FAK.has(k))});return b};
 const fmt=(x,e)=>typeof x==='string'?x:e==='e'?de(x,Math.abs(x)<2000&&x%1?2:0)+' €':e==='f'?de(x,3):fr(x);
 const RANG={ab:3,hi:2,ok:1},WORT={ab:'Abweichung',hi:'Nachfragen',ok:'Stimmt'};let berText='',ber=null;
+/** Eigene Angaben: was hier steht, sonst was die Sachwertberechnung unter „Bewerten“ enthält. aus: Werte von dort, hin: Hinweis dazu */
+let C={};
+function eigene(b){
+ const c={st:PARTS.map((_,i)=>+C['t'+i]||null),punkte:C.m?+C.m:null},bad=[];
+ for(const k of['code','bau','wf','bgf','gf','brw','mz','mn','reg','wz']){const r=String(C[k]??'').trim();c[k]=k==='code'?(r.replace(',','.')||null):num(r,FAK.has(k));if(Number.isNaN(c[k])||c[k]===0||k==='code'&&c[k]&&!RHK[c[k]]){bad.push(k);c[k]=null}}
+ let aus=null,hin='Trag ein, was nach deinen Unterlagen anders ist. Leere Felder zählen wie im Bescheid.';
+ if(stand.s){const r=read(),n=k=>$(k).closest('[hidden]:not(main)')?null:num($(k).value,FAK.has(k));
+  if(b.jahr&&num(r.jahr)!==b.jahr)hin=`Unter „Bewerten“ steht der Stichtag ${r.jahr}, deshalb werden die Angaben von dort nicht übernommen.`;
+  else{const p=MODS.reduce((a,m,i)=>a+(r.mod[i]?m[1]:0),0);
+   aus={code:art(),punkte:p>=18?18:p>=14?14:0,st:r.typ==='son'&&art()!=='5.1'?PARTS.map(()=>null):r.st};for(const k of['bau','wf','bgf','gf','brw','mz','mn','reg','wz'])aus[k]=n(k);
+   hin='Graue Werte kommen aus deiner Berechnung unter „Bewerten“. Du kannst sie hier überschreiben.';
+   for(const k in aus)if(k!=='st')c[k]??=aus[k];c.st=c.st.map((x,i)=>x??aus.st[i])}}
+ return{c,aus,hin,bad}}
 function pruefB(){
- const b=zahlB(),{o,ges}=pruefe(b),z={ab:0,hi:0,ok:0},L=[],Z=[];
- KEYS.forEach(k=>$('b-'+k).setAttribute('aria-invalid',Number.isNaN(b[k])));
- ABS.forEach(a=>a[1].forEach(([k,l,f])=>{const e=$('z-'+k),c=(f==='t'?[k+'r',k+'b']:[k]).map(x=>[x,o[x]]).filter(x=>x[1]).sort((x,y)=>RANG[y[1].st]-RANG[x[1].st])[0]?.[1];
-  const da=(f==='t'?[k+'r',k+'b']:[k]).some(x=>b[x]!=null),un=(f==='t'?[k+'r',k+'b']:[k]).some(x=>unsicher.includes(x));
-  e.className='z '+(c?.st||'');const q=x=>e.querySelector(x);q('.st').textContent=c?WORT[c.st]:da?'':'Fehlt';
-  const so=c&&c.st!=='ok'&&c.soll!=null?'Erwartet: '+fmt(c.soll,c.ein):'';q('.so').textContent=so;q('.tx').textContent=[un?'Schlecht lesbar, bitte vergleichen.':'',c?.txt||''].filter(Boolean).join(' ');
-  const wieB=(f==='t'?[k+'r',k+'b']:[k]).map(x=>B[x]).filter(Boolean).join(' / ');if(da)Z.push({z:[l+(un?' (schlecht lesbar)':''),wieB,c?.soll!=null&&c.st!=='ok'?fmt(c.soll,c.ein):'',c?WORT[c.st]:'Eingangswert'],art:c?.st,txt:c?.txt||''});
-  if(c){z[c.st]++;if(c.st!=='ok')L.push(`${WORT[c.st]}: ${l}. Bescheid: ${(f==='t'?[k+'r',k+'b']:[k]).map(x=>B[x]).filter(Boolean).join(' / ')}. ${so}${so?'. ':''}${c.txt}`)}}));
- const n=z.ab+z.hi+z.ok,leer=!KEYS.some(k=>b[k]!=null);
- $('urteil').textContent=leer?'Noch kein Bescheid':z.ab?`${z.ab} ${z.ab===1?'Abweichung':'Abweichungen'}`:n?(ges?'Keine Abweichung':'Bisher stimmt alles'):'Zu wenig Angaben';
- $('utext').textContent=leer?'Lies die Berechnungsseiten ein oder tippe die Zahlen unten ein.':`${n} Zeilen geprüft, ${z.ok} stimmen${z.hi?`, bei ${z.hi} lohnt sich eine Nachfrage`:''}.${b.wert==null||!ges?' Die Prüfung ist noch unvollständig, es fehlen Angaben bis zum Endwert.':''}`;
- $('gtext').textContent=!ges?'Dafür fehlen noch Angaben, etwa zu Bodenwert, Wertzahl oder Endwert. Meist stehen sie auf der nächsten Seite.':ges.ok?`Nachgerechnet ergeben sich ${eu(ges.soll)}. Das passt zum Bescheid, kleine Unterschiede kommen vom Runden.`:`Nachgerechnet ergeben sich ${eu(ges.soll)}. Der Bescheid liegt ${eu(Math.abs(ges.diff))} ${ges.diff>0?'darüber':'darunter'}.`;
- $('wfhin').textContent=b.bgf&&/^4\./.test(b.code||'')?`Aus der Brutto-Grundfläche folgen rund ${fr(Math.round(b.bgf/1.55*10)/10)} m² Wohnfläche. Vergleiche das mit deinen Unterlagen.`:'Prüfe die Brutto-Grundfläche anhand der Baupläne.';
- ber={Z,ges,leer};stand.b=leer?null:{urteil:$('urteil').textContent,text:$('utext').textContent,gesamt:$('gtext').textContent,auf:Z.filter(z=>z.art==='ab'||z.art==='hi')};ergebnis('b',leer?null:{wert:b.wert??null,soll:ges?.soll??null,ab:z.ab,hi:z.hi});
- berText=`Prüfbericht Sachwertverfahren (§§ 189–191 BewG)\n${$('urteil').textContent}. ${$('utext').textContent}\n${$('gtext').textContent}\n\n${L.join('\n')}`;
+ const b=zahlB(),{o,ges}=pruefe(b),z={ab:0,hi:0,ok:0},L=[],Z=[],{c,aus,hin,bad}=eigene(b),A=abgleich(b,c),woh=/^4\./.test(b.code||''),teil=k=>/^t\d$/.test(k);
+ KEYS.forEach(k=>$('b-'+k).setAttribute('aria-invalid',Number.isNaN(b[k])));EIG.forEach(k=>$('c-'+k).setAttribute('aria-invalid',bad.includes(k)));
+ $('chin').textContent=hin;$('c-wf').hidden=!!b.code&&!woh;$('c-bgf').hidden=woh;
+ for(const k of EIG){const w=k==='m'?aus&&MODW.find(m=>+m[0]===aus.punkte)?.[1]:teil(k)?aus?.st[k[1]]&&'Stufe '+aus.st[k[1]]:aus?.[k]!=null?k==='code'?aus.code:k==='bau'?String(aus[k]):fr(aus[k]):'';
+  if($('c-'+k).options)$('c-'+k).options[0].textContent=w||'Gleich';else $('c-'+k).placeholder=w||'';$('c-'+k).classList.toggle('vor',!C[k])}
+ const eff=new Map((A.zeilen||[]).map(x=>[x.k,x.effekt])),wirkt=e=>e?`${e<0?'Senkt':'Erhöht'} den Wert um ${eu(Math.abs(e))}`:'Ändert den Wert nicht';
+ const eigen=k=>k==='idx'?`amtlich ${fr(IDX[b.jahr][gruppe(b.code)])}`:k==='rnd'?MODW.find(m=>+m[0]===c.punkte)[1]:teil(k)?'Stufe '+c.st[k[1]]:k==='mz'?`${fr(c.mz)}/${fr(c.mn)}`:k==='code'?c.code:k==='bau'?String(c.bau):fr(c[k]);
+ const steht=k=>teil(k)?'Stufe '+(RHK[b.code].indexOf(b[k+'r'])+1):k==='rnd'?(b.rnd!=null?`${fr(b.rnd)} Jahre`:'keine Angabe'):k==='mz'?(b.mz!=null&&b.mn!=null?`${fr(b.mz)}/${fr(b.mn)}`:'keine Angabe'):B[k]||(k==='wf'&&b.bgf?`rund ${fr(Math.round(b.bgf/1.55*10)/10)}`:'keine Angabe');
+ const D=[];
+ ABS.forEach(a=>a[1].forEach(([k,l,f])=>{const e=$('z-'+k),ks=f==='t'?[k+'r',k+'b']:[k],c1=ks.map(x=>[x,o[x]]).filter(x=>x[1]).sort((x,y)=>RANG[y[1].st]-RANG[x[1].st])[0]?.[1],vgl=a[2]==='v';
+  const da=ks.some(x=>b[x]!=null),un=ks.some(x=>unsicher.includes(x)),n=eff.get(k),nl=k==='mz'?'Miteigentumsanteil':k==='rnd'?'Modernisierung':l.replace(/ \(.*|, \d+ %/,'');
+  if(eff.has(k))D.push({k,l:nl,b:steht(k),c:eigen(k),e:n});
+  e.className='z'+(vgl?' vgl':'')+' '+(c1?.st||'')+(eff.has(k)&&n?' an':'');const q=x=>e.querySelector(x);
+  const rang=c1&&c1.st!=='ok'?WORT[c1.st]:'';
+  q('.st').textContent=vgl?(eff.has(k)?wirkt(n):A.gleich?.includes(k)?'Gleich':A.ohne?.includes(k)?'Nicht berechenbar':rang):c1?WORT[c1.st]:da?'':'Fehlt';
+  const so=c1&&c1.st!=='ok'&&c1.soll!=null?'Erwartet: '+fmt(c1.soll,c1.ein):'';q('.so').textContent=so;q('.tx').textContent=[un?'Schlecht lesbar, bitte vergleichen.':'',c1?.txt||'',teil(k)&&eff.has(k)?`Deine Stufe ${c.st[k[1]]}: ${PARTS[k[1]][2][c.st[k[1]]-1]}`:'',k==='rnd'?'Deine Angabe sind die Punkte für Modernisierung, wie unter „Bewerten“.':''].filter(Boolean).join(' · ');
+  const wieB=ks.map(x=>B[x]).filter(Boolean).join(' / ');if(da)Z.push({z:[l+(un?' (schlecht lesbar)':''),wieB,so?fmt(c1.soll,c1.ein):'',c1?WORT[c1.st]:'Eingangswert'],art:c1?.st,txt:c1?.txt||''});
+  if(c1){z[c1.st]++;if(c1.st!=='ok')L.push(`${WORT[c1.st]}: ${l}. Bescheid: ${wieB}. ${so}${so?'. ':''}${c1.txt}`)}}));
+ D.sort((x,y)=>Math.abs(y.e)-Math.abs(x.e));
+ const n=z.ab+z.hi+z.ok,leer=!KEYS.some(k=>b[k]!=null),mehr=A.fehlt?null:A.ref-A.neu,etwas=!A.fehlt&&(A.gleich.length||A.zeilen.length),liste=x=>new Intl.ListFormat('de').format(x);
+ $('urteil').textContent=leer?'Noch kein Bescheid':A.fehlt?(z.ab?`${z.ab} ${z.ab===1?'Abweichung':'Abweichungen'}`:'Noch unvollständig'):mehr?`${eu(Math.abs(mehr))} zu ${mehr>0?'hoch':'niedrig'}`:etwas?'Keine Abweichung':'Jetzt deine Angaben';
+ $('utext').textContent=leer?'Lies die Berechnungsseiten ein oder tippe die Zahlen unten ein. Danach vergleichst du sie mit deinen eigenen.':A.fehlt?`Aus dem Bescheid fehlt noch: ${liste(A.fehlt.map(k=>FEHLT[k]))}.`:[
+  mehr?`Mit ${D.some(x=>x.k!=='idx')?'deinen Angaben':D.length?'dem amtlichen Baupreisindex':'den Angaben im Bescheid'} ergeben sich ${eu(A.neu)} statt ${eu(A.ref)}.`:etwas?`Es bleibt bei ${eu(A.ref)}.`:'Im Bescheid selbst ist nichts aufgefallen. Trag unten ein, was nach deinen Unterlagen anders ist.',
+  A.rest?`Der Endwert im Bescheid passt nicht zu seinen eigenen Zahlen, das macht ${eu(Math.abs(A.rest))} aus.`:'',A.ohne.length?'Einige deiner Angaben lassen sich nicht berechnen, weil im Bescheid Werte dazu fehlen.':''].filter(Boolean).join(' ');
+ const v=stand.v&&/^[1-4]\./.test(b.code||'')&&b.wert?stand.v.wert:null,dv=v!=null?b.wert-v:0;
+ $('vhin').hidden=v==null;$('vhin').textContent=v==null?'':`Dein Vergleichswert liegt bei ${eu(v)}, das ${dv?`sind ${eu(Math.abs(dv))} ${dv>0?'weniger':'mehr'} als im Bescheid`:'entspricht dem Bescheid'}. Liegen passende Vergleichsdaten vor, haben sie Vorrang vor dem Sachwert (§ 182 BewG).`;
+ $('achtung').hidden=!D.some(x=>x.e>0);
+ const E=A.rest?[['Endwert passt nicht zur Rechnung',`${eu(A.ref)} gedruckt, ${eu(A.ref-A.rest)} nachgerechnet`,(A.rest>0?'− ':'+ ')+eu(Math.abs(A.rest))]]:[];
+ $('abw').replaceChildren(...(D.length||E.length?E.concat(D.map(x=>[x.l,`${x.b} im Bescheid, ${x.k==='idx'?x.c:x.c+' bei dir'}`,x.e?(x.e>0?'+ ':'− ')+eu(Math.abs(x.e)):'0 €'])):[['Noch keine Abweichung','Hier erscheint, was sich auf den Wert auswirkt, das Größte zuerst.','']]).map(x=>{const r=document.createElement('tr'),p=r.insertCell(),q=r.insertCell(),s=document.createElement('small');s.textContent=x[1];p.append(x[0],s);q.textContent=x[2];return r}));
+ $('abwsum').hidden=!(D.length&&!A.fehlt);$('abwsum').textContent=D.length&&!A.fehlt?`Alles zusammen: ${eu(A.neu)} statt ${eu(A.ref)}. ${D.length>1?'Die einzelnen Beträge ergeben nicht genau diese Differenz, weil sie sich gegenseitig beeinflussen.':''}`:'';
+ $('rtext').textContent=leer?'':`${n} Zeilen nachgerechnet, ${z.ok} stimmen${z.ab?`, ${z.ab} ${z.ab===1?'weicht':'weichen'} ab`:''}${z.hi?`, bei ${z.hi} lohnt sich eine Nachfrage`:''}.`;if(z.ab)$('rechnung').open=true;
+ $('gtext').textContent=!ges?'Für die ganze Rechnung fehlen noch Angaben, etwa zu Bodenwert, Wertzahl oder Endwert. Meist stehen sie auf der nächsten Seite.':ges.ok?`Mit den Angaben aus dem Bescheid ergeben sich ${eu(ges.soll)}. Das passt zum Bescheid, kleine Unterschiede kommen vom Runden.`:`Mit den Angaben aus dem Bescheid ergeben sich ${eu(ges.soll)}. Der Bescheid liegt ${eu(Math.abs(ges.diff))} ${ges.diff>0?'darüber':'darunter'}.`;
+ ber={Z,ges,leer,D,A};const auf=Z.filter(z=>z.art==='ab'||z.art==='hi');
+ stand.b=leer?null:{urteil:$('urteil').textContent,text:$('utext').textContent,gesamt:$('rtext').textContent,auf:[...D.map(x=>({z:[x.l,`${x.b}, ${x.k==='idx'?x.c:'eigene Angabe '+x.c}`,''],txt:wirkt(x.e)+'.'})),...auf.filter(a=>!D.some(x=>x.k==='idx'&&a.z[0].startsWith('Baupreisindex')))]};
+ ergebnis('b',leer?null:{wert:b.wert??null,soll:ges?.soll??null,ab:z.ab,hi:z.hi,mehr});
+ berText=`Prüfbericht Sachwertverfahren (§§ 189–191 BewG)\n${$('urteil').textContent}. ${$('utext').textContent}\n${D.map(x=>`\n${x.l}: ${x.b} im Bescheid, ${x.c}${x.k==='idx'?'':' eigene Angabe'}. ${wirkt(x.e)}.`).join('')}\n\n${$('rtext').textContent}\n${L.join('\n')}`;
  $('ueber').disabled=!(b.code&&RHK[b.code]);$('bcopy').disabled=$('bpdf').disabled=leer}
-function zeigB(){KEYS.forEach(k=>$('b-'+k).value=B[k]??'');pruefB()}
-const saveB=()=>{schreib('b',KEYS.some(k=>B[k])?B:null);schreib('u',unsicher)};
+function zeigB(){KEYS.forEach(k=>$('b-'+k).value=B[k]??'');EIG.forEach(k=>$('c-'+k).value=C[k]??'');pruefB()}
+const saveB=()=>{schreib('b',KEYS.some(k=>B[k])?B:null);schreib('u',unsicher);schreib('c',EIG.some(k=>C[k])?C:null)};
 for(const i of['b-obj','b-az'])$(i).oninput=()=>schreib('m',{obj:$('b-obj').value,az:$('b-az').value});
-$('zeilen').addEventListener('input',e=>{const k=e.target.id.slice(2);B[k]=e.target.value;unsicher=unsicher.filter(x=>x!==k);saveB();pruefB()});
-$('bleer').onclick=()=>{B={};unsicher=[];$('lage').textContent='';saveB();zeigB()};
-$('bdemo').onclick=()=>{unsicher=[];B={code:'4.1',jahr:'2024',bau:'1978',gnd:'80',alter:'46',rndg:'34',rndm:'24',rnd:'34',rhk:'767',wf:'70',bgf:'109',idx:'183,3',hk:'153.241',reg:'1,000',hkr:'153.241',f:'0,425',geb:'65.127',gf:'900',brw:'300',mz:'140',mn:'1.000',boden:'37.800',vor:'102.927',wz:'1,500',wert:'154.391'};
+for(const x of['zeilen','einzeln'])$(x).addEventListener('input',e=>{const k=e.target.id.slice(2);if(e.target.id[0]==='c')C[k]=e.target.value;else{B[k]=e.target.value;unsicher=unsicher.filter(x=>x!==k)}saveB();pruefB()});
+$('bleer').onclick=()=>{B={};C={};unsicher=[];$('lage').textContent='';saveB();zeigB()};
+$('bdemo').onclick=()=>{unsicher=[];B={code:'4.1',jahr:'2024',bau:'1978',gnd:'80',alter:'46',rndg:'34',rndm:'24',rnd:'34',rhk:'767',wf:'70',bgf:'109',idx:'177,9',hk:'153.241',reg:'1,000',hkr:'153.241',f:'0,425',geb:'65.127',gf:'900',brw:'300',mz:'140',mn:'1.000',boden:'37.800',vor:'102.927',wz:'1,500',wert:'154.391'};
  [720,825,825,720,720,720,825,825,650].forEach((r,i)=>{B[`t${i}r`]=de(r);B[`t${i}b`]=de(Math.round(r*PARTS[i][1]/100))});B.rhk=de(PARTS.reduce((s,_,i)=>s+ +B[`t${i}b`],0));
- const h=Math.round(num(B.rhk)*109*1.833);B.hk=B.hkr=de(h);const g=Math.round(h*.425);B.geb=de(g);B.vor=de(g+37800);const w=wertzahl(g+37800,300);B.wz=de(w,3);B.wert=de(Math.round((g+37800)*w));
- $('lage').textContent='Erfundenes Beispiel mit einem eingebauten Fehler beim Baupreisindex';zeigB()};
+ const h=Math.round(num(B.rhk)*109*1.779);B.hk=B.hkr=de(h);const g=Math.round(h*.425);B.geb=de(g);B.vor=de(g+37800);const w=wertzahl(g+37800,300);B.wz=de(w,3);B.wert=de(Math.round((g+37800)*w));
+ C={wf:'64',t2:'2',brw:'280'};$('lage').textContent='Erfundenes Beispiel mit drei Angaben, die von den eigenen Unterlagen abweichen';zeigB()};
 const einzeln=x=>x.textContent.replace(/\s+/g,' ').trim();
-$('bpdf').onclick=async()=>{const b=$('bpdf'),L=$('md').hidden?$('blage'):$('dlage'),o=offen(),az=$('b-az').value.trim(),{Z,ges}=ber,auf=Z.filter(z=>z.art==='ab'||z.art==='hi');b.disabled=true;L.textContent='';
- try{const pdf=await bericht({titel:'Prüfbericht zum Grundbesitzwert',unter:'Rechnerische Prüfung einer Feststellung im Sachwertverfahren, §§ 189 bis 191 BewG',
+$('bpdf').onclick=async()=>{const b=$('bpdf'),L=$('md').hidden?$('blage'):$('dlage'),o=offen(),az=$('b-az').value.trim(),{Z,ges,D,A}=ber,auf=Z.filter(z=>z.art==='ab'||z.art==='hi');b.disabled=true;L.textContent='';
+ try{const pdf=await bericht({titel:'Prüfbericht zum Grundbesitzwert',unter:'Prüfung einer Feststellung im Sachwertverfahren, §§ 189 bis 191 BewG',
   kopf:[['Objekt',$('b-obj').value.trim()||(o?`${o.p.name}, ${o.e.name}`:'')],['Aktenzeichen',az],['Stichtag',B.jahr||''],['Erstellt am',new Date().toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'})]].filter(k=>k[1]),
-  ergebnis:$('urteil').textContent,texte:[$('utext').textContent,$('gtext').textContent],
-  abschnitte:[...(auf.length?[{titel:'Auffällige Angaben',tabelle:{breiten:[27,16,17,40],kopf:['Angabe','Bescheid','Erwartet','Erläuterung'],rechts:[1,2],zeilen:auf.map(z=>({z:[z.z[0],z.z[1],z.z[2],`${z.z[3]}: ${z.txt}`],art:z.art}))}}]:[]),
+  ergebnis:$('urteil').textContent,texte:[$('utext').textContent,$('rtext').textContent,$('vhin').textContent].filter(Boolean),
+  abschnitte:[...(D.length?[{titel:'Abweichungen von den eigenen Angaben',text:'Jede Zeile zeigt, wie sich der Grundbesitzwert ändert, wenn nur diese Angabe ersetzt wird. '+$('abwsum').textContent,tabelle:{breiten:[34,22,24,20],kopf:['Angabe','Bescheid','Eigene Angabe','Auswirkung'],rechts:[3],zeilen:D.map(x=>({z:[x.l,x.b,x.c,x.e?(x.e>0?'+ ':'− ')+eu(Math.abs(x.e)):'0 €']}))}}]:[]),...(auf.length?[{titel:'Auffällig in der Rechnung des Finanzamts',tabelle:{breiten:[27,16,17,40],kopf:['Angabe','Bescheid','Erwartet','Erläuterung'],rechts:[1,2],zeilen:auf.map(z=>({z:[z.z[0],z.z[1],z.z[2],`${z.z[3]}: ${z.txt}`],art:z.art}))}}]:[]),
    ...(ges?[{titel:'Rechenweg nach Gesetz',text:'Gerechnet mit den Eingangsgrößen aus dem Bescheid und den amtlichen Tabellen. Eurobeträge sind in jedem Schritt auf volle Euro abgerundet.',tabelle:{breiten:[32,48,20],kopf:['Schritt','Grundlage','Ergebnis'],rechts:[2],zeilen:ges.weg.map((w,i,a)=>({z:[w[0],w[1],fmt(w[2],w[3])],art:i===a.length-1?'fett':''}))}}]:[]),
    {titel:'Alle erfassten Angaben',tabelle:{breiten:[46,20,17,17],kopf:['Angabe','Bescheid','Erwartet','Prüfung'],rechts:[1,2],zeilen:Z.map(z=>({z:z.z,art:z.art}))}},
    {titel:'Von Hand zu prüfen',liste:[...document.querySelectorAll('#mb li')].map(einzeln)},
@@ -185,7 +226,7 @@ $('ueber').onclick=()=>{const b=zahlB(),c=b.code,t=c[0]==='4'?'etw':+c[0]>4?'son
  vorher=read();fill(s);$('clear').textContent='Rückgängig';sicht('r');location.hash='rechner';scrollTo(0,0)};
 const SICHT={w:'bewerten',p:'faelle',d:'einheit',v:'vergleichswert',r:'rechner',e:'ertragswert',b:'bescheid',x:'erbschaft'};
 function sicht(v){for(const k in SICHT){$('h'+k).hidden=$('m'+k).hidden=k!==v;$('v-'+k)?.setAttribute('aria-pressed',k===v||k==='p'&&(v==='d'||v==='x')||k==='w'&&['v','r','e'].includes(v))}
- if(v!=='r')$('bar').hidden=true;if(v!=='e')$('e-bar').hidden=true;if(v!=='v')$('g-bar').hidden=true}
+ if(v==='b')pruefB();if(v!=='r')$('bar').hidden=true;if(v!=='e')$('e-bar').hidden=true;if(v!=='v')$('g-bar').hidden=true}
 const route=()=>sicht(Object.keys(SICHT).find(k=>'#'+SICHT[k]===location.hash)||'w');
 for(const k in SICHT)if($('v-'+k))$('v-'+k).onclick=()=>{location.hash=SICHT[k];sicht(k)};
 addEventListener('hashchange',route);
@@ -202,3 +243,5 @@ $('datei').onchange=async e=>{const files=[...e.target.files];e.target.value='';
  finally{$('stop').hidden=true;$('datei').disabled=false}};
 $('stop').onclick=()=>{ctl?.abort();$('lage').textContent='Abgebrochen'};
 addEventListener('fallwechsel',start);route();start();
+// Der Vergleichswert steht erst fest, wenn alle Formulare geladen sind
+addEventListener('load',pruefB);

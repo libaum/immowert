@@ -1,7 +1,7 @@
 // Projekte mit Einheiten: Datenhaltung ohne Oberfläche. Alles liegt im lokalen Speicher dieses Geräts.
 // Ist eine Einheit geöffnet, lesen und schreiben die Formulare dort, sonst im freien Bereich.
-// Je Einheit: s Sachwertformular, e Ertragswertformular, v Vergleichswertformular, b Bescheidzahlen, u unsichere Felder, m Angaben zum Bericht, n Nießbrauch, t Steuer, erg Ergebnisse
-const KEY='faelle-v1',FREI={s:'sachwert-v2',e:'ertragswert-v1',v:'vergleichswert-v1',b:'bescheid-v1',u:'bescheid-unsicher-v1',m:'bericht-v1'};
+// Je Einheit: s Sachwertformular, e Ertragswertformular, v Vergleichswertformular, b Bescheidzahlen, c eigene Angaben dazu, u unsichere Felder, m Angaben zum Bericht, n Nießbrauch, t Steuer, erg Ergebnisse
+const KEY='faelle-v1',FREI={s:'sachwert-v2',e:'ertragswert-v1',v:'vergleichswert-v1',b:'bescheid-v1',c:'bescheid-eigen-v1',u:'bescheid-unsicher-v1',m:'bericht-v1'};
 const hol=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
 const melde=n=>globalThis.dispatchEvent?.(new Event(n));
 const id=()=>crypto.randomUUID(),name=(x,ersatz)=>String(x??'').trim().slice(0,120)||ersatz;
@@ -13,8 +13,8 @@ const ab=()=>sichern(KEY,daten());
 // Fremde oder beschädigte Daten auf die erwartete Form bringen
 const obj=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:null,zahl=x=>Number.isFinite(x)?x:null;
 function einheit(x,kennung){x=obj(x)||{};const r=obj(x.erg)||{},b=obj(r.b);
- return{id:kennung||id(),name:name(x.name,'Einheit'),geaendert:zahl(x.geaendert)??Date.now(),zuletzt:['e','v'].includes(x.zuletzt)?x.zuletzt:'s',s:obj(x.s),e:obj(x.e),v:obj(x.v),b:obj(x.b),n:obj(x.n),t:obj(x.t),u:Array.isArray(x.u)?x.u.map(String):null,m:obj(x.m),
-  erg:{s:zahl(r.s),e:zahl(r.e),v:zahl(r.v),b:b&&{wert:zahl(b.wert),soll:zahl(b.soll),ab:zahl(b.ab)??0,hi:zahl(b.hi)??0}}}}
+ return{id:kennung||id(),name:name(x.name,'Einheit'),geaendert:zahl(x.geaendert)??Date.now(),zuletzt:['e','v'].includes(x.zuletzt)?x.zuletzt:'s',s:obj(x.s),e:obj(x.e),v:obj(x.v),b:obj(x.b),c:obj(x.c),n:obj(x.n),t:obj(x.t),u:Array.isArray(x.u)?x.u.map(String):null,m:obj(x.m),
+  erg:{s:zahl(r.s),e:zahl(r.e),v:zahl(r.v),b:b&&{wert:zahl(b.wert),soll:zahl(b.soll),ab:zahl(b.ab)??0,hi:zahl(b.hi)??0,mehr:zahl(b.mehr)}}}}
 // neu: Sicherung hinzufügen, alle Einheiten bekommen neue Kennungen
 function sauber(x,neu){const ids={},gibt=new Set(),kenn=i=>{const k=!neu&&typeof i==='string'&&/^[\w-]{8,64}$/.test(i)&&!gibt.has(i)?i:id();gibt.add(k);if(i)ids[i]=k;return k};const o=obj(x)?.offen,d={v:1,offen:null,projekte:[]};
  for(const p of Array.isArray(x?.projekte)?x.projekte:[]){if(!obj(p))continue;

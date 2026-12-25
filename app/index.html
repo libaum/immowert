@@ -85,7 +85,7 @@ button.p{background:var(--mink);color:var(--mint);border-color:var(--mink)}butto
 </div>
 <div id="hb" hidden>
 <h1>Bescheid prüfen</h1>
-<p>Foto oder PDF der Berechnung einlesen oder Zahlen eintippen, jede Zeile wird nachgerechnet</p>
+<p>Die Angaben des Finanzamts mit deinen vergleichen und sehen, was jede Abweichung ausmacht</p>
 <div id="urteil" class="num" aria-live="polite"></div>
 <p id="utext"></p>
 <div class="btns"><label class="up" id="upl"><input type="file" id="datei" accept="image/jpeg,image/png,image/webp,application/pdf" multiple><span>Bescheid einlesen</span></label><button type="button" id="stop" hidden>Abbrechen</button><button type="button" id="bdemo">Beispiel ansehen</button><button type="button" id="bleer">Leeren</button></div>
@@ -342,22 +342,30 @@ aside .n{font-size:15px;margin-top:16px}
 #urteil{font-size:clamp(34px,7vw,60px);margin-top:22px}#utext,#lage{margin-top:8px}#lage:not(:empty){font-weight:600}
 .up{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;background:var(--mink);color:var(--mint);font-weight:600;border-radius:4px;cursor:pointer}
 .up input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.up:focus-within{outline:3px solid var(--ink);outline-offset:2px}
-#mb{display:block;padding-block:28px 60px}#mb section{padding-block:24px}
+#mb{padding-block:28px 60px}@media(min-width:960px){#mb{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}}@media(max-width:959px){#mb aside{order:-1;margin-bottom:28px}}#mb section{padding-block:24px}
 .z{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:12px 0;border-top:1px solid var(--line)}
 .z label{font-weight:600}.z .st{font-weight:600;font-size:15px;text-align:right}
 .z .in{display:flex;gap:8px;max-width:330px}.z .so{text-align:right;align-self:center;font-variant-numeric:tabular-nums;color:var(--soft)}
 .z .tx{grid-column:1/-1;font-size:14px;color:var(--soft)}.z .tx:empty{display:none}
 .z.ab{background:light-dark(#ffe9ec,#33131a);margin-inline:-12px;padding-inline:12px}.z.ab .st,.z.ab .so{color:var(--err)}
 .z.hi .st{text-decoration:underline;text-underline-offset:4px}
+.kopfz{display:none}.z .ei:empty{display:none}.vgl [data-l]::before{content:attr(data-l);font-size:13px;color:var(--soft);flex:0 0 100%}.vgl .in,.vgl .ei{flex-wrap:wrap;max-width:none;grid-column:1/-1}.vgl .in input{flex:1 1 0}.vor{color:var(--soft)!important}.vgl .so:empty{display:none}.z.an .st{color:var(--ink)}.z.an{background:var(--mint);color:var(--mink);margin-inline:-12px;padding-inline:12px}.z.an .st,.z.an .tx,.z.an [data-l]::before{color:inherit}
+@media(max-width:799px){.z.vgl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.vgl .in,.vgl .ei{display:flex;align-content:start}.vgl .in{grid-column:1;row-gap:0}.vgl .ei{grid-column:2}.vgl .so{grid-column:1/-1;text-align:left}.vgl .ei:has(>[hidden])::before{content:none}.z.kopfz{display:none}}
+#mb summary{cursor:pointer;font:700 20px "Space Grotesk",system-ui,sans-serif;padding-block:8px}#rtext{margin-top:12px}
+@media(min-width:800px){.z.vgl{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) 118px}.vgl .in,.vgl .ei{grid-column:auto}.vgl .in{order:2}.vgl .ei{order:3}.vgl .st{order:4}.vgl .so{order:5;grid-column:1/-1;text-align:left}.vgl [data-l]::before{content:none}.kopfz{display:grid;font-size:14px;border:0}.kopfz b:last-child{text-align:right}}
 @media(min-width:800px){.z{grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,1fr) 130px;align-items:center}.z .st{order:4}.z .in{order:2}.z .so{order:3}.z .tx{order:5}}
 #mb li{margin-bottom:10px;max-width:70ch}
 #mb ul{padding-left:20px}
 </style>
 <main class="w" id="mb" hidden>
-<p class="sub">Das Einlesen läuft vollständig auf diesem Gerät, nichts wird verschickt. Die Zahlen bleiben gespeichert, bis du auf Leeren tippst. Vergleiche sie nach dem Einlesen mit dem Papier und korrigiere Lesefehler.</p>
+<div class="links">
+<p class="sub">Das Einlesen läuft vollständig auf diesem Gerät, nichts wird verschickt. Vergleiche die Zahlen danach mit dem Papier und korrigiere Lesefehler. Prüfen lassen sich bisher nur Bescheide im Sachwertverfahren.</p>
 <div id="zeilen"></div>
-<section id="ges"><h2>Gesamtergebnis nach Gesetz</h2><p id="gtext"></p><div class="btns"><button type="button" id="ueber">Werte in den Rechner übernehmen</button></div></section>
-<section><h2>Prüfbericht</h2><p class="sub">Enthält alle Abweichungen, den Rechenweg und die Punkte, die du von Hand prüfen musst. Beide Angaben sind freiwillig und bleiben auf diesem Gerät.</p>
+<section id="ges"><details id="rechnung"><summary>Rechnung des Finanzamts im Einzelnen</summary>
+<p class="sub">Rechenfehler sind selten, weil das Finanzamt mit Software rechnet. Diese Zeilen helfen vor allem, Lesefehler zu finden.</p>
+<div id="einzeln"></div></details>
+<p id="rtext"></p><p id="gtext"></p><div class="btns"><button type="button" id="ueber">Werte in den Rechner übernehmen</button></div></section>
+<section><h2>Prüfbericht</h2><p class="sub">Enthält die Abweichungen mit ihrer Auswirkung, den Rechenweg und die Punkte, die du von Hand prüfen musst. Beide Angaben sind freiwillig und bleiben auf diesem Gerät.</p>
 <div class="g"><div class="f"><label for="b-obj">Objekt</label><input type="text" id="b-obj" maxlength="120"></div><div class="f"><label for="b-az">Aktenzeichen</label><input type="text" id="b-az" maxlength="60"></div></div>
 <div class="btns"><button type="button" class="p" id="bpdf">Als PDF speichern</button><button type="button" id="bcopy">Als Text kopieren</button></div><p id="blage" role="status"></p></section>
 <section><h2>Das kann kein Rechner erkennen</h2>
@@ -370,7 +378,13 @@ aside .n{font-size:15px;margin-top:16px}
 </ul>
 <p id="frist"><strong>Frist:</strong> Ein Einspruch ist in der Regel nur einen Monat ab Bekanntgabe möglich (§ 355 AO). Er richtet sich gegen den Bescheid über den Grundbesitzwert, nicht erst gegen den Steuerbescheid. Die Prüfung ersetzt keine Steuerberatung.</p>
 </section>
-</main>
+</div>
+<aside><h2>Was die Abweichungen ausmachen</h2><table><tbody id="abw"></tbody></table>
+<p class="n" id="abwsum"></p>
+<p class="n" id="vhin"></p>
+<p class="n" id="achtung"><strong>Vorsicht:</strong> Manche deiner Angaben erhöhen den Wert. Nach einem Einspruch prüft das Finanzamt alles neu und kann den Bescheid auch zu deinem Nachteil ändern. Darauf muss es dich vorher hinweisen (§ 367 Abs. 2 AO).</p>
+<p class="n">Die Beträge zeigen, wie sich der Grundbesitzwert ändert. Die gesparte Steuer ist nur ein Teil davon.</p>
+</aside></main>
 <div class="bar" id="g-bar" hidden><span>Grundbesitzwert</span><b id="g-small"></b></div>
 <div class="bar" id="e-bar" hidden><span>Grundbesitzwert</span><b id="e-small"></b></div>
 <div class="bar" id="bar" hidden><span>Grundbesitzwert</span><b id="small"></b></div>

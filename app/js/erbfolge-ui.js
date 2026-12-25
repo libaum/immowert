@@ -1,15 +1,15 @@
-// Oberfläche: Seite „Erbschaft“ eines Projekts: Familie, Stammbaum, Anteil und Steuer je Person
+// Oberfläche: Reiter „Erbschaft“ der Projektseite: Familie, Stammbaum, Anteil und Steuer je Person
 import {erbfolge,pflichtteile,wert,STEUER} from './erbfolge.js';
 import {erbschaftsteuer} from './erbschaftsteuer.js';
 import {zugewinn,KAUFKRAFT} from './zugewinn.js';
 import {steuerweg,tabelle} from './rechenweg.js';
-import {lies as hol,schreib,offen,projekte,verfahren,wert as wertVon} from './faelle.js';
+import {lies as hol,schreib,projekt,projekte,titel,verfahren,wert as wertVon} from './faelle.js';
 import {num,de,eu} from './format.js';
 
 const $=i=>document.getElementById('f-'+i);
 const SEL=['stand','eltern','regel'],ZGELD=['uend','markt','aanf','aerb','uanf','uerb'],ZJAHR=['heirat','aerbj','uerbj'],TXT=['weiteres','rente','andere','vor',...ZGELD,...ZJAHR];
 const leer=()=>({stand:'',eltern:'0',regel:'gesetz',haeuser:{},kinder:[],geschwister:[],anteile:{}});
-let S=leer(),wer='';// wer: Person, deren Rechenweg offen ist
+let S=leer(),wer='',zurEinheit=()=>{};// wer: Person, deren Rechenweg offen ist
 const el=(t,k,...c)=>{const e=document.createElement(t);if(k)e.className=k;e.append(...c.filter(x=>x!=null));return e};
 
 /* Eine Zeile je Kind oder Geschwister */
@@ -32,7 +32,7 @@ const HAUS={besitz:'allein',eigen:'',nutzung:'andere',flaeche:'',wohnflaeche:'',
 const ds=(x,n=1)=>x.toLocaleString('de-DE',{maximumFractionDigits:n})+' %';
 let hausIds='';
 function haeuser(f,ehe,bad){
- const o=offen(),alle=projekte().flatMap(p=>p.einheiten.map(e=>({e,id:e.id,name:p===o.p?e.name:`${e.name} · ${p.name}`,eigen:p===o.p}))).sort((a,b)=>b.eigen-a.eigen);
+ const o=projekt(),alle=projekte().flatMap(p=>p.einheiten.map(e=>({e,id:e.id,name:p===o?titel(p,e):`${titel(p,e)} · ${p.name}`,eigen:p===o}))).sort((a,b)=>b.eigen-a.eigen);
  for(const x of alle){const n=num(x.e.n?.wert??'');x.s={...HAUS,...S.haeuser[x.id]};x.dabei=x.s.dabei??x.eigen;x.wert=n>0?n:wertVon(x.e);x.jahr=+(x.e[verfahren(x.e)||x.e.zuletzt])?.jahr||null}
  const nutz=[['andere','Keine Steuerbefreiung'],['miete','Zum Wohnen vermietet'],...(ehe?[['ehe','Ehepartner wohnt weiter darin']]:[]),...f.kinder.filter(x=>x.lebt).map(x=>[x.id,`${x.name} wohnt selbst darin`])];
  const besitz=[['allein','Nur der verstorbenen Person'],...(ehe?[['haelfte','Beiden je zur Hälfte']]:[]),['anteil','Andere Aufteilung']],D=alle.filter(x=>x.dabei),R=alle.filter(x=>!x.dabei);
@@ -43,7 +43,8 @@ function haeuser(f,ehe,bad){
   $('haeuser').replaceChildren(...D.map(x=>{const h=x.s,feld=(k,l,e,u,hin)=>{const b=el('label','',l);e.id=`f-h-${k}-${x.id}`;b.htmlFor=e.id;return el('div','f',b,u?el('div','u',e,el('span','',u)):e,hin?el('small','',hin):null)};
    const wahl=(k,O)=>{const e=el('select');e.append(...O.map(([a,t])=>new Option(t,a)));e.value=h[k];e.onchange=()=>setz(x,k,e.value);return e},text=k=>{const e=el('input');e.type='text';e.inputMode='decimal';e.value=h[k];e.oninput=()=>setz(x,k,e.value);return e};
    const w=el('button','klein','Nicht im Nachlass');w.type='button';w.ariaLabel=`${x.name} aus dem Nachlass nehmen`;w.onclick=()=>{setz(x,'dabei',false);$('haus-neu').focus()};
-   return el('div','hz',el('div','hk',el('b','',x.name),el('span','',x.wert!=null?eu(x.wert):'Noch keine vollständige Berechnung, zählt nicht mit'),w),x.wert==null?null:el('div','fz',feld('besitz','Wem gehört es?',wahl('besitz',besitz)),
+   const zu=el('button','name',x.wert!=null?'Berechnung ansehen':'Jetzt berechnen');zu.type='button';zu.ariaLabel=`${zu.textContent}: ${x.name}`;zu.onclick=()=>zurEinheit(x.e,x.wert!=null);
+   return el('div','hz',el('div','hk',el('b','',x.name),el('span','',x.wert!=null?eu(x.wert):'Wert fehlt, zählt nicht mit'),zu,w),x.wert==null?null:el('div','fz',feld('besitz','Wem gehört es?',wahl('besitz',besitz)),
     h.besitz==='anteil'?feld('eigen','Anteil der verstorbenen Person',text('eigen'),'%'):null,feld('nutzung','Nutzung',wahl('nutzung',nutz)),
     h.nutzung!=='andere'?feld('flaeche','So genutzte Fläche',text('flaeche'),'%','Leer lassen: 100 %'):null,h.nutzung[0]==='k'?feld('wohnflaeche','Wohnfläche',text('wohnflaeche'),'m²','Bis 200 m² steuerfrei'):null,
     feld('schulden','Restschuld',text('schulden'),'€','Nur Teil der verstorbenen Person')))}));
@@ -79,7 +80,7 @@ function zugewinnweg(z,o,markt,steuerwert){const b=(o.nachWert!==o.forderung),c=
   ...(b?[['Auf Steuerwerte umgerechnet',`${eu(steuerwert)} ÷ ${eu(markt)}, § 5 Abs. 1 Satz 5`,eu(o.nachWert)]]:[]),...(c?[['Gekürzt wegen Steuerbefreiungen',`${eu(o.rest)} ÷ ${eu(steuerwert)}, § 5 Abs. 1 Satz 6`,eu(o.steuerfrei)]]:[]),['Steuerfreier Zugewinnausgleich','',eu(o.steuerfrei),'e']])}
 
 function rechne(){
- $('innen').hidden=!S.stand;$('ergebnis').replaceChildren();$('msg').textContent='';$('gesamt').textContent='– €';$('lage').textContent=S.stand?'':'Wähle zuerst den Familienstand der verstorbenen Person.';if(!offen()||!S.stand)return;
+ $('innen').hidden=!S.stand;$('ergebnis').replaceChildren();$('msg').textContent='';$('gesamt').textContent='– €';$('lage').textContent=S.stand?'':'Wähle zuerst den Familienstand der verstorbenen Person.';if(!projekt()||!S.stand)return;
  const bad=[],v={},ganz=(x,was)=>{const n=num(x??'');if(n==null)return null;if(!Number.isInteger(n)||n>120){bad.push(`${was} bitte als ganze Zahl eintragen.`);return null}return n};
  for(const k of['weiteres','rente','vor']){v[k]=num(S[k]??'')??0;const f=Number.isNaN(v[k]);$(k).setAttribute('aria-invalid',f);if(f)bad.push('Bitte nur Zahlen eintragen.')}
  const liste=(a,t)=>S[a].map((x,i)=>({id:x.id,name:x.name.trim()||`${t} ${i+1}`,lebt:x.lebt,kinder:x.lebt?0:Math.min(20,ganz(x.kinder,'Die Zahl der Kinder')??0),alter:x.lebt?ganz(x.alter,'Das Alter'):null,vor:x.lebt?num(x.vor??'')??0:0}));
@@ -129,9 +130,9 @@ function rechne(){
  hin.push('Überschlag nach dem Rechtsstand Dezember 2026. Ersetzt keine Rechts- oder Steuerberatung.');
  $('ergebnis').append(...hin.map(t=>el('p','sub',t)));
 }
-function aendern(){if(!offen())return;schreib('f',S);rechne()}
-/** Seite mit dem Projekt der offenen Einheit füllen */
-export function zeigeErbfolge(){wer='';hausIds='';const x=hol('f')||{},l=a=>(Array.isArray(x[a])?x[a]:[]).filter(y=>y&&/^[kg]\d+$/.test(y.id)).map(y=>({id:y.id,name:String(y.name??''),lebt:y.lebt!==false,kinder:String(y.kinder??''),alter:String(y.alter??''),vor:String(y.vor??'')}));
+function aendern(){if(!projekt())return;schreib('f',S);rechne()}
+/** Reiter mit dem angesehenen Projekt füllen. oeffne(einheit, hatWert) führt zur Berechnung eines Hauses */
+export function zeigeErbfolge(oeffne){zurEinheit=oeffne;wer='';hausIds='';const x=hol('f')||{},l=a=>(Array.isArray(x[a])?x[a]:[]).filter(y=>y&&/^[kg]\d+$/.test(y.id)).map(y=>({id:y.id,name:String(y.name??''),lebt:y.lebt!==false,kinder:String(y.kinder??''),alter:String(y.alter??''),vor:String(y.vor??'')}));
   S={...leer(),...structuredClone(x),kinder:l('kinder'),geschwister:l('geschwister'),anteile:{...x.anteile},haeuser:structuredClone(x.haeuser||{})};feldIds='';
   for(const k of SEL){$(k).value=S[k];if($(k).selectedIndex<0)$(k).value=S[k]=leer()[k]}for(const k of TXT)$(k).value=S[k]??'';zeilen('kinder');zeilen('geschwister');rechne()}
 $('form').addEventListener('submit',e=>e.preventDefault());

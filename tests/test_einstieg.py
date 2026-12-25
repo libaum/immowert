@@ -48,9 +48,9 @@ with sync_playwright() as p:
     # Neuer leerer Fall beginnt beim Einstieg, „Bearbeiten“ ebenso, solange nichts eingetragen ist
     page.click("#v-p"); page.click("#pneu"); page.fill("#dn", "Haus"); page.fill("#de", "EG"); page.click("#dform .p")
     page.wait_for_function("location.hash==='#bewerten'"); assert "EG" in page.inner_text("#w-text")
-    page.click("#v-p"); page.click("#projekte button:text-is('Bearbeiten')"); page.wait_for_function("location.hash==='#bewerten'")
+    page.click("#v-p"); page.click(".pz"); page.click("#xhaus button:text-is('Berechnen')"); page.wait_for_function("location.hash==='#bewerten'")
     page.click("label:has(#w-miet)"); page.click("#w-weiter"); page.fill("#e-jahr", "2026")
-    page.click("#v-p"); page.click("#projekte button:text-is('Bearbeiten')"); page.wait_for_function("location.hash==='#ertragswert'")
+    page.click("#v-p"); page.click(".pz"); page.click("#xhaus button:text-is('Berechnen')"); page.wait_for_function("location.hash==='#ertragswert'")
 
     page.click("#v-w"); page.click("label:has(#w-etw)"); page.click("label:has(#w-nein)")
     if bilder: page.screenshot(path=bilder / "einstieg.png", full_page=True)

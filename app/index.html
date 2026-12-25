@@ -37,23 +37,23 @@ button.p{background:var(--mink);color:var(--mint);border-color:var(--mink)}butto
 </div>
 <div id="hp" hidden>
 <h1>Fälle</h1>
-<p>Ein Projekt fasst zusammengehörige Einheiten zusammen, etwa alle Wohnungen eines Hauses. Alles bleibt auf diesem Gerät.</p>
+<p>Ein Projekt steht für eine Familie oder einen Mandanten, mit allen Häusern und Wohnungen. Alles bleibt auf diesem Gerät.</p>
 <div class="btns"><button type="button" class="p" id="pneu">Neues Projekt</button><button type="button" id="psichern">Sicherung speichern</button><label class="up hell"><input type="file" id="pladen" accept=".json,application/json"><span>Sicherung laden</span></label></div>
 <p><span id="ptext" role="status"></span> <button type="button" class="klein" id="pundo" hidden>Rückgängig</button></p>
 </div>
 <div id="hd" hidden>
+<p class="pfad"><a href="#faelle">Fälle</a> › <a href="#projekt" id="dpfad"></a><span id="dhaus"></span></p>
 <h1 id="dname"></h1>
 <p id="dproj"></p>
 <div id="dwert" class="num"></div>
 <p id="dhin"></p>
-<div class="btns"><button type="button" class="p" id="dbear">Bearbeiten</button><button type="button" id="derb">Erbschaft</button><button type="button" id="dzur">Alle Fälle</button></div>
+<div class="btns"><button type="button" class="p" id="dbear">Bearbeiten</button></div>
 </div>
 <div id="hx" hidden>
-<h1>Erbschaft</h1>
+<p class="pfad"><a href="#faelle">Fälle</a></p>
+<h1 id="xname"></h1>
 <p id="xproj"></p>
-<div id="f-gesamt" class="num" aria-live="polite">– €</div>
-<p id="f-lage"></p>
-<div class="btns"><button type="button" id="xzur">Alle Fälle</button></div>
+<p><span id="xtext" role="status"></span> <button type="button" class="klein" id="xundo" hidden>Rückgängig</button></p>
 </div>
 <div id="hw">
 <h1>Was für eine Immobilie ist es?</h1>
@@ -412,7 +412,7 @@ if(location.protocol==='file:')document.getElementById('msg').textContent='Bitte
 <div class="g" id="n-p2"><div class="f" id="n-f-alter2"><label for="n-alter2" id="n-l-alter2">Alter der zweiten Person</label><input type="text" inputmode="numeric" id="n-alter2"><small id="n-h-alter2">Vollendete Lebensjahre</small></div><div class="f" id="n-f-g2"><label for="n-g2">Geschlecht der zweiten Person</label><select id="n-g2"><option value="">Bitte wählen</option><option value="w">Frau</option><option value="m">Mann</option></select><small></small></div></div>
 <p id="n-msg" role="status"></p><div id="n-ergebnis"></div></div></form></section>
 <section id="steuer" data-teil="t"><h2>Schenkungsteuer</h2>
-<p class="sub">Überschlag, wenn dieses Haus oder diese Wohnung zu Lebzeiten an eine Person geht. Die Erbschaft rechnest du für das ganze Projekt, oben über „Erbschaft“.</p>
+<p class="sub">Überschlag, wenn dieses Haus oder diese Wohnung zu Lebzeiten an eine Person geht. Die <a href="#erbschaft">Erbschaft</a> rechnest du für das ganze Projekt.</p>
 <form id="t-form" autocomplete="off"><p class="sub" id="t-ohne">Dafür braucht es zuerst eine vollständige Berechnung unter „Bearbeiten“.</p>
 <div id="t-innen" hidden><div class="g">
 <div class="f" id="t-f-verw"><label for="t-verw" id="t-l-verw">Wer wird beschenkt?</label><select id="t-verw"><option value="">Bitte wählen</option></select><small></small></div>
@@ -424,12 +424,12 @@ if(location.protocol==='file:')document.getElementById('msg').textContent='Bitte
 <div class="f" id="t-f-vor"><label for="t-vor" id="t-l-vor">Frühere Schenkungen</label><div class="u"><input type="text" inputmode="decimal" id="t-vor"><span>€</span></div><small id="t-h-vor">Wert der letzten zehn Jahre, von derselben Person</small></div>
 </div><p id="t-msg" role="status"></p><div id="t-ergebnis"></div></div></form>
 </section></main>
-<main class="w" id="mx" hidden><section><form id="f-form" autocomplete="off"><div class="g"><div class="f"><label for="f-stand">Familienstand</label><select id="f-stand"><option value="">Bitte wählen</option><option value="ledig">Nicht verheiratet oder verwitwet</option><option value="zugewinn">Verheiratet, kein Ehevertrag</option><option value="trennung">Verheiratet, Gütertrennung</option><option value="gemeinschaft">Verheiratet, Gütergemeinschaft</option></select><small>Der verstorbenen Person</small></div></div>
+<main class="w" id="mx" hidden><div class="tabs" id="xteile"><button type="button" data-h="projekt">Immobilien</button><button type="button" data-h="erbschaft">Erbschaft</button></div><div id="xhaus"></div><div id="xerb"><section><h2>Erbschaft</h2><p class="sub">Was fällt an Steuer an, wenn eine Person stirbt und dieses Vermögen hinterlässt?</p><div id="f-gesamt" class="num" aria-live="polite">– €</div><p id="f-lage"></p></section><section><form id="f-form" autocomplete="off"><div class="g"><div class="f"><label for="f-stand">Familienstand</label><select id="f-stand"><option value="">Bitte wählen</option><option value="ledig">Nicht verheiratet oder verwitwet</option><option value="zugewinn">Verheiratet, kein Ehevertrag</option><option value="trennung">Verheiratet, Gütertrennung</option><option value="gemeinschaft">Verheiratet, Gütergemeinschaft</option></select><small>Der verstorbenen Person</small></div></div>
 <div id="f-innen" hidden>
 <h3>Kinder</h3><div id="f-kinder"></div><button type="button" class="klein" id="f-kinder-neu">Kind hinzufügen</button>
 <div id="f-zweite"><h3>Eltern und Geschwister</h3><p class="sub">Sie erben nur, wenn es keine Kinder oder Enkel gibt.</p><div class="g"><div class="f"><label for="f-eltern">Lebende Eltern</label><select id="f-eltern"><option value="0">Keine</option><option value="1">Ein Elternteil</option><option value="2">Beide</option></select><small></small></div></div><div id="f-geschwister"></div><button type="button" class="klein" id="f-geschwister-neu">Geschwister hinzufügen</button></div>
-<h3>Häuser und Wohnungen im Nachlass</h3><p class="sub">Alle Einheiten dieses Projekts sind automatisch dabei.</p><div id="f-haeuser"></div>
-<div class="f" id="f-f-haus-neu"><label for="f-haus-neu">Weiteres Haus oder weitere Wohnung</label><select id="f-haus-neu"></select><small>Aus deinen gespeicherten Fällen</small></div>
+<h3>Häuser und Wohnungen im Nachlass</h3><p class="sub">Alle Häuser und Wohnungen dieses Projekts sind automatisch dabei.</p><div id="f-haeuser"></div>
+<div class="f" id="f-f-haus-neu"><label for="f-haus-neu">Weiteres Haus oder weitere Wohnung</label><select id="f-haus-neu"></select><small>Aus deinen anderen Projekten</small></div>
 <h3>Übriger Nachlass und Verteilung</h3><div class="g">
 <div class="f" id="f-f-weiteres"><label for="f-weiteres">Weiteres Vermögen</label><div class="u"><input type="text" inputmode="decimal" id="f-weiteres"><span>€</span></div><small>Geld und Ähnliches, nur was der verstorbenen Person gehörte</small></div>
 <div class="f" id="f-f-vor"><label for="f-vor">Schenkungen an Ehepartner</label><div class="u"><input type="text" inputmode="decimal" id="f-vor"><span>€</span></div><small>Wert der letzten zehn Jahre</small></div>
@@ -450,14 +450,14 @@ if(location.protocol==='file:')document.getElementById('msg').textContent='Bitte
 <div class="f" id="f-f-uerbj"><label for="f-uerbj">In welchem Jahr?</label><input type="text" inputmode="numeric" id="f-uerbj"><small></small></div>
 </div></div>
 <div id="f-test" hidden><h3>Anteile laut Testament</h3><div class="g"><div class="f" id="f-f-andere"><label for="f-andere">Name einer anderen Person</label><input type="text" maxlength="60" id="f-andere"><small>Etwa unverheirateter Partner</small></div></div><div class="g" id="f-anteile"></div></div>
-<p id="f-msg" role="status"></p><div id="f-ergebnis"></div></div></form></section></main>
+<p id="f-msg" role="status"></p><div id="f-ergebnis"></div></div></form></section></div></main>
 <main class="w" id="mp" hidden>
 <p id="pleer" class="sub">Noch keine Fälle. Lege ein Projekt an, oder rechne frei und wähle oben „Als Fall speichern“.</p>
 <div id="projekte"></div>
 </main>
 <style>
 #mp,#md,#mx{display:block}
-#dteile{margin-top:24px;max-width:600px}#mx #f-form>.g{grid-template-columns:minmax(0,380px)}#mx .hz .fz{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}#md[data-teil=u] section:not([data-teil=u]),#md[data-teil=w] section:not([data-teil=w]),#md[data-teil=n] section:not([data-teil=n]),#md[data-teil=t] section:not([data-teil=t]){display:none}
+.fall[hidden]{display:none}#dteile{margin-top:24px;max-width:600px;grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:520px){#dteile{grid-template-columns:1fr 1fr}#dteile button:nth-child(n+3){margin-top:-2px}#dteile button:nth-child(3){margin-left:0}}#mx #f-form>.g{grid-template-columns:minmax(0,380px)}#mx .hz .fz{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}#md[data-teil=u] section:not([data-teil=u]),#md[data-teil=w] section:not([data-teil=w]),#md[data-teil=n] section:not([data-teil=n]),#md[data-teil=t] section:not([data-teil=t]){display:none}
 .up.hell{background:none;color:inherit;border:2px solid currentColor}
 .eck{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:16px 24px;margin:16px 0 0}.eck dt,.leg dt{font-size:14px;color:var(--soft)}.eck dd,.leg dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
 .bal{display:flex;gap:2px;height:28px;margin:16px 0 12px}.bal span{flex-basis:0;min-width:2px}.t0{background:var(--ink)}.t1{background:light-dark(#5fce8d,#5fce8d)}.leg{display:flex;flex-wrap:wrap;gap:8px 32px;margin:0 0 8px}.leg i{display:inline-block;width:12px;height:12px;margin-right:8px}
@@ -470,21 +470,24 @@ if(location.protocol==='file:')document.getElementById('msg').textContent='Bitte
 .baum ul ul>li::before,.baum ul ul>li::after{content:"";position:absolute;top:0;width:50%;height:20px;border-top:2px solid var(--ink)}.baum ul ul>li::before{right:50%}.baum ul ul>li::after{left:50%;border-left:2px solid var(--ink)}
 .baum ul ul>li:first-child::before,.baum ul ul>li:last-child::after{border-top:0}
 .baum>.paar{margin-top:20px}.paar{display:flex;gap:8px;justify-content:center}.ka{border:2px solid var(--ink);border-radius:4px;padding:8px 12px;text-align:center;width:150px;display:grid;align-content:start;overflow-wrap:anywhere}.ka small{color:var(--soft)}.ka span{font-weight:700;font-variant-numeric:tabular-nums}.ka.erbt{background:var(--mint)}.ka.tot{border-style:dashed}:is(#md,#mx) .dur{font-weight:600;font-size:20px;margin-bottom:6px}:is(#md,#mx) ul{padding-left:20px}:is(#md,#mx) li{margin-bottom:8px;max-width:70ch}:is(#md,#mx) section>p+p{margin-top:6px}
-.pr summary{cursor:pointer;font-weight:600;padding:12px 0}.quer{overflow-x:auto}.vg{min-width:680px}.vg th{text-align:right;font-size:14px;padding:8px 6px;border-bottom:2px solid var(--ink)}.vg td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line);font-weight:400}.vg th:first-child,.vg td:first-child{text-align:left}
-.pr{padding-block:24px}.pr input{font:600 16px Inter,system-ui,sans-serif;width:100%;max-width:420px;border-color:transparent;padding-left:0;background:none}
-.pr input:hover,.pr input:focus{border-color:currentColor;padding-left:10px}.pr .pn{font:700 24px "Space Grotesk",system-ui,sans-serif;max-width:640px}
-.eh{border-top:1px solid var(--line);padding:14px 0;display:grid;gap:8px 24px}.eh.auf{border-left:6px solid light-dark(#5fce8d,#b8f5d0);padding-left:14px}
-.eh .btns{margin:0}.eh dl{margin:0;display:grid;gap:6px 24px}.eh dt{font-size:14px;color:var(--soft)}.eh dd{margin:0;font-variant-numeric:tabular-nums}.rot{color:var(--err)}
-.pr .su{font-weight:600;border-top:2px solid var(--ink);padding-top:12px}
-@media(min-width:800px){.eh{grid-template-columns:minmax(0,1fr) auto;align-items:center}.eh dl{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pr summary,.mehr summary{cursor:pointer;font-weight:600;padding:12px 0}.quer{overflow-x:auto}.vg{min-width:680px}.vg th{text-align:right;font-size:14px;padding:8px 6px;border-bottom:2px solid var(--ink)}.vg td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line);font-weight:400}.vg th:first-child,.vg td:first-child{text-align:left}
+.pr{padding-block:24px}.pz{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;align-items:baseline;width:100%;text-align:left;border:0;padding:0;border-radius:0}.pz b,.hs h2 button{font:700 24px "Space Grotesk",system-ui,sans-serif;overflow-wrap:anywhere}.pz b{text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px}.pz:hover b{text-decoration-color:currentColor}.pz strong,.wt{font-variant-numeric:tabular-nums;font-weight:600}.pz span{grid-column:1/-1;font-weight:400;color:var(--soft)}.pz span.rot{color:var(--err)}
+.pfad{font-size:15px;margin:0 0 6px!important;overflow-wrap:anywhere}.pfad a{display:inline-block;padding-block:6px;text-underline-offset:3px}#fall a{color:inherit;text-underline-offset:3px}#xteile{margin-top:24px;max-width:340px;grid-template-columns:1fr 1fr}#xerb #f-gesamt{font-size:clamp(40px,9vw,72px);margin-top:12px}#mx:not([data-teil=erbschaft]) #xerb,#mx[data-teil=erbschaft] #xhaus{display:none}
+.hs{padding-block:20px}.hs h2{overflow-wrap:anywhere}.lk,.hk .name{border:0;padding:0;min-height:32px;text-align:left;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}.mehr{margin-top:8px}.mehr .f{max-width:420px;margin-bottom:12px}.mehr .btns{margin-top:12px}
+.eh{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px}.eh .wt{padding-top:4px}.eh.auf{border-left:6px solid light-dark(#5fce8d,#b8f5d0);padding-left:14px}
+.eh p{margin:0;font-size:15px;color:var(--soft)}.eh p.rot{color:var(--err)}.eh .klein{justify-self:start}.rot{color:var(--err)}
+.su{font-weight:600;border-top:2px solid var(--ink);padding-top:12px}
+@media(min-width:800px){.eh{grid-template-columns:minmax(0,1fr) auto auto;align-items:center}.eh .wt{padding:0}}
 dialog{border:2px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink);width:min(460px,calc(100vw - 32px));padding:24px}dialog::backdrop{background:rgb(0 0 0/.5)}
 dialog form{display:grid;gap:16px}dialog select,dialog input{width:100%}
 </style>
 <dialog id="dialog" aria-labelledby="dtitel"><form id="dform" autocomplete="off">
 <h2 id="dtitel"></h2>
 <div class="f" id="dfp"><label for="dp">Projekt</label><select id="dp"></select></div>
-<div class="f" id="dfn"><label for="dn">Name des Projekts</label><input type="text" id="dn" maxlength="120"><small>Zum Beispiel die Adresse oder „Haus Lindenweg“</small></div>
-<div class="f"><label for="de">Name der Einheit</label><input type="text" id="de" maxlength="120"><small>Zum Beispiel „Wohnung 3, 2. OG“. Leer lassen für eine Nummer.</small></div>
+<div class="f" id="dfn"><label for="dn">Name des Projekts</label><input type="text" id="dn" maxlength="120"><small>Zum Beispiel „Familie Beispiel“ oder der Mandant</small></div>
+<div class="f" id="dfs"><label for="ds">Haus</label><select id="ds"></select></div>
+<div class="f" id="dfh"><label for="dh">Haus</label><input type="text" id="dh" maxlength="120"><small id="dhh"></small></div>
+<div class="f"><label for="de">Wohnung oder Einheit</label><input type="text" id="de" maxlength="120"><small id="deh"></small></div>
 <div class="f" id="dfv"><label for="dv">Angaben zu Grundstück und Gebäude</label><select id="dv"></select><small>Wohnfläche, Miete und Miteigentumsanteil trägst du je Einheit selbst ein.</small></div>
 <div class="btns"><button class="p" type="submit">Speichern</button><button type="button" id="dab">Abbrechen</button></div>
 </form></dialog>

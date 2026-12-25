@@ -1,5 +1,5 @@
 // Einstieg: von der Art der Immobilie zum Verfahren (§ 182 BewG)
-import {offen} from './faelle.js';
+import {offen,titel} from './faelle.js';
 
 const $=i=>document.getElementById(i);
 // Frage: d Vergleichsdaten, m übliche Miete. Ziel: [Seite, Feld, das dort ausgewählt wird]
@@ -40,5 +40,5 @@ $('w-weiter').onclick=()=>{if(!ziel)return;
  // Art im Formular vorwählen. Eine schon genauer gewählte Hausart bleibt stehen
  if(ziel.feld&&!(ziel.ausser||[ziel.feld]).some(i=>$(i).checked))$(ziel.feld).click();
  location.hash=ziel.seite;scrollTo(0,0)};
-const start=()=>{$('w-form').reset();const o=offen();$('w-text').textContent=o?`Für „${o.e.name}“ in „${o.p.name}“`:'Die Art der Immobilie bestimmt, wie das Finanzamt rechnet';zeige()};
+const start=()=>{$('w-form').reset();const o=offen();$('w-text').textContent=o?`Für „${titel(o.p,o.e)}“ in „${o.p.name}“`:'Die Art der Immobilie bestimmt, wie das Finanzamt rechnet';zeige()};
 addEventListener('fallwechsel',start);start();

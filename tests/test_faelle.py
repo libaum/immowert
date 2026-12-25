@@ -44,7 +44,7 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as tmp:
     assert t("#fall") == "Wohnung 1 · Haus Lindenweg <b>7</b>" and t("#big") == frei
 
     # Weitere Einheit übernimmt Grundstück und Baujahr, nicht Fläche und Anteil
-    page.click("#v-p"); page.click("text=Einheit hinzufügen"); page.fill("#de", "Wohnung 2"); page.click("#dform .p")
+    page.click("#v-p"); page.click(".pz"); page.click("text=Wohnung hinzufügen"); page.fill("#de", "Wohnung 2"); page.click("#dform .p")
     page.wait_for_selector("#mr", state="visible")
     ist = [v(x) for x in ("#gf", "#bau", "#wf", "#mz")]
     assert ist == ["800", "1995", "", ""], ist
@@ -60,12 +60,12 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as tmp:
     # Neustart: alles noch da, Einheiten bleiben getrennt
     page.reload()
     assert "Wohnung 2" in t("#fall") and "€ zu hoch" in t("#urteil") and v("#b-az") == "12 E 34"
-    page.click("#v-p")
-    assert frei in t("#projekte") and zwei in t("#projekte") and "Summe berechnet" in t("#projekte")
-    page.click("#projekte summary"); bild("faelle")
-    page.click("text=Details >> nth=0"); page.wait_for_selector("#md", state="visible")
+    page.click("#v-p"); summe = t(".pz strong"); assert "1 Haus, 2 Einheiten" in t(".pz") and "1 Bescheid weicht ab" in t(".pz"); bild("faelle")
+    page.click(".pz"); assert frei in t("#xhaus") and zwei in t("#xhaus") and "zusammen " + summe in t("#xproj")
+    page.click("#xhaus .pr summary"); bild("projekt")
+    page.click("[aria-label='Wohnung 1: Details']"); page.wait_for_selector("#md", state="visible")
     assert t("#dname") == "Wohnung 1" and t("#dwert") == frei and "80 m²" in t(".eck") and "Noch kein Bescheid" in t("#dinhalt")
-    page.click("#dzur"); page.click("text=Details >> nth=1"); page.wait_for_function("document.getElementById('dname').textContent==='Wohnung 2'")
+    page.click("#dpfad"); page.click("[aria-label='Wohnung 2: Details']"); page.wait_for_function("document.getElementById('dname').textContent==='Wohnung 2'")
     assert t("#dwert") == zwei  and "Baupreisindex" in t("#dinhalt") and "Bodenwert" not in t("#dinhalt"); bild("details"); page.click("#dteile [data-t=w]"); assert "Bodenwert" in t("#dinhalt") and not page.is_visible(".eck"); page.click("#dteile [data-t=u]")
 
     # Prüfbericht
@@ -77,10 +77,10 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as tmp:
     assert "?" not in text.replace("Stufen mit dem Zustand am Stichtag überein?", ""), [z for z in text.splitlines() if "?" in z]
 
     # Ertragswert in eigener Einheit
-    page.click("#v-p"); page.click("text=Einheit hinzufügen"); page.select_option("#dv", ""); page.fill("#de", "Laden"); page.click("#dform .p")
+    page.click("#v-p"); page.click(".pz"); page.click("text=Wohnung hinzufügen"); page.select_option("#dv", ""); page.fill("#de", "Laden"); page.click("#dform .p")
     page.evaluate("location.hash='ertragswert'"); page.wait_for_selector("#me", state="visible"); assert v("#e-gf") == ""
     for k, x in ERTRAG.items(): page.fill(f"#e-{k}", x)
-    page.click("#v-p"); page.click("text=Details >> nth=2"); page.wait_for_selector("#md", state="visible")
+    page.click("#fall a >> nth=1"); page.click("[aria-label='Laden: Details']"); page.wait_for_selector("#md", state="visible")
     assert "Ertragswertverfahren" in t("#dproj") and "Jahresmiete" in t(".eck")
 
     # Nießbrauch: Abzug, Begrenzung nach § 16, bleibt nach Neustart erhalten
@@ -108,7 +108,7 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as tmp:
     page.set_viewport_size({"width": 375, "height": 800}); assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"); bild("steuer-mobil"); page.set_viewport_size({"width": 1100, "height": 900})
 
     # Erbfolge: Anteile und Steuer je Person, Enkel, Testament mit Pflichtteil
-    page.click("#derb"); page.wait_for_selector("#mx", state="visible"); assert "Familienstand" in t("#f-lage") and not page.is_visible("#f-innen") and "3 Einheiten" in t("#xproj")
+    page.click("#dpfad"); page.click("#xteile [data-h=erbschaft]"); page.wait_for_selector("#f-form", state="visible"); assert not page.is_visible("#xhaus"); assert "Familienstand" in t("#f-lage") and not page.is_visible("#f-innen") and "3 Einheiten" in t("#xproj")
     page.select_option("#f-stand", "zugewinn"); page.click("#f-kinder-neu"); page.keyboard.type("Anna <i>")
     page.click("#f-kinder-neu"); page.keyboard.type("Ben"); page.fill("#f-weiteres", "1.250.000"); s = t("#f-ergebnis")
     assert all(n in s for n in ("Wohnung 1", "Wohnung 2", "Laden")) and frei in s and zwei in s, s  # alle Einheiten des Projekts
@@ -151,12 +151,12 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as tmp:
     page.select_option("#f-stand", "ledig"); page.select_option("#f-eltern", "0"); page.click("[aria-label='Geschwister 1 entfernen']"); assert "entferntere Verwandte" in t("#f-msg")
 
     # Löschen, Rückgängig, Sicherung hin und zurück
-    page.click("#xzur"); page.click("[aria-label^='Erbschaft für']"); page.wait_for_selector("#mx", state="visible"); page.click("#fallzu"); page.wait_for_selector("#mp", state="visible")  # Schließen führt zur Liste
-    page.click("[aria-label='Laden bearbeiten']"); page.click("#v-p"); page.click("[aria-label='Laden löschen']"); assert t("#fall") == "Nicht gespeichert"
-    page.click("#pundo"); assert "Laden" in t("#fall")
+    page.click("[aria-label='Berechnung ansehen: Laden']"); page.wait_for_selector("#md", state="visible"); page.click("#fallzu"); page.wait_for_selector("#xhaus", state="visible")  # Schließen führt zum Projekt
+    page.click("[aria-label='Laden: Details']"); page.click("text=Einheit verwalten"); page.click("[aria-label='Laden löschen']"); assert t("#fall") == "Nicht gespeichert" and "Laden" not in t("#xhaus")
+    page.click("#xundo"); assert "Laden" in t("#fall") and "Laden" in t("#xhaus"); page.click("#v-p")
     with page.expect_download() as d: page.click("#psichern")
     d.value.save_as(f"{tmp}/s.json"); E = json.loads(Path(f"{tmp}/s.json").read_text())["projekte"][0]["einheiten"]; assert len(E) == 3 and E[2]["n"]["jahre"] == "10" and E[2]["t"]["anteil"] == "50"
-    page.set_input_files("#pladen", f"{tmp}/s.json"); page.wait_for_function("document.querySelectorAll('.pr').length===2")
+    page.set_input_files("#pladen", f"{tmp}/s.json"); page.wait_for_function("document.querySelectorAll('#projekte .pr').length===2")
     Path(f"{tmp}/x.json").write_text("{}"); page.set_input_files("#pladen", f"{tmp}/x.json"); page.wait_for_function("/keine Sicherung/.test(document.getElementById('ptext').textContent)")
 
     # Schließen führt zurück zum freien Rechnen mit Beispielwerten

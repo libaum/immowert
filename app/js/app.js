@@ -3,7 +3,7 @@ import {IDX,LETZTES_JAHR,RHK,gnd,gruppe,WA,WB,PARTS,MODS} from './tabellen.js';
 import {wertzahl,nutzung,kosten,rechne} from './rechenkern.js';
 import {ablesen} from './ablesen.js';
 import {texte} from './scan.js';
-import {lies,schreib,ergebnis,offen,stand} from './faelle.js';
+import {lies,schreib,ergebnis,offen,stand,titel,voll} from './faelle.js';
 import {bericht} from './bericht.js';
 import {sichereDatei,dateiname} from './sichern.js';
 import {pruefe} from './pruefung.js';
@@ -208,7 +208,7 @@ $('bdemo').onclick=()=>{unsicher=[];B={code:'4.1',jahr:'2024',bau:'1978',gnd:'80
 const einzeln=x=>x.textContent.replace(/\s+/g,' ').trim();
 $('bpdf').onclick=async()=>{const b=$('bpdf'),L=$('md').hidden?$('blage'):$('dlage'),o=offen(),az=$('b-az').value.trim(),{Z,ges,D,A}=ber,auf=Z.filter(z=>z.art==='ab'||z.art==='hi');b.disabled=true;L.textContent='';
  try{const pdf=await bericht({titel:'Prüfbericht zum Grundbesitzwert',unter:'Prüfung einer Feststellung im Sachwertverfahren, §§ 189 bis 191 BewG',
-  kopf:[['Objekt',$('b-obj').value.trim()||(o?`${o.p.name}, ${o.e.name}`:'')],['Aktenzeichen',az],['Stichtag',B.jahr||''],['Erstellt am',new Date().toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'})]].filter(k=>k[1]),
+  kopf:[['Objekt',$('b-obj').value.trim()||(o?voll(o):'')],['Aktenzeichen',az],['Stichtag',B.jahr||''],['Erstellt am',new Date().toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'})]].filter(k=>k[1]),
   ergebnis:$('urteil').textContent,texte:[$('utext').textContent,$('rtext').textContent,$('vhin').textContent].filter(Boolean),
   abschnitte:[...(D.length?[{titel:'Abweichungen von den eigenen Angaben',text:'Jede Zeile zeigt, wie sich der Grundbesitzwert ändert, wenn nur diese Angabe ersetzt wird. '+$('abwsum').textContent,tabelle:{breiten:[34,22,24,20],kopf:['Angabe','Bescheid','Eigene Angabe','Auswirkung'],rechts:[3],zeilen:D.map(x=>({z:[x.l,x.b,x.c,x.e?(x.e>0?'+ ':'− ')+eu(Math.abs(x.e)):'0 €']}))}}]:[]),...(auf.length?[{titel:'Auffällig in der Rechnung des Finanzamts',tabelle:{breiten:[27,16,17,40],kopf:['Angabe','Bescheid','Erwartet','Erläuterung'],rechts:[1,2],zeilen:auf.map(z=>({z:[z.z[0],z.z[1],z.z[2],`${z.z[3]}: ${z.txt}`],art:z.art}))}}]:[]),
    ...(ges?[{titel:'Rechenweg nach Gesetz',text:'Gerechnet mit den Eingangsgrößen aus dem Bescheid und den amtlichen Tabellen. Eurobeträge sind in jedem Schritt auf volle Euro abgerundet.',tabelle:{breiten:[32,48,20],kopf:['Schritt','Grundlage','Ergebnis'],rechts:[2],zeilen:ges.weg.map((w,i,a)=>({z:[w[0],w[1],fmt(w[2],w[3])],art:i===a.length-1?'fett':''}))}}]:[]),
@@ -216,7 +216,7 @@ $('bpdf').onclick=async()=>{const b=$('bpdf'),L=$('md').hidden?$('blage'):$('dla
    {titel:'Von Hand zu prüfen',liste:[...document.querySelectorAll('#mb li')].map(einzeln)},
    {titel:'Hinweise',liste:[einzeln($('frist')),'Quellen: Bewertungsgesetz mit Anlagen 22, 24 und 25 (gesetze-im-internet.de), Baupreisindizes laut BMF-Schreiben.','Die Zahlen wurden von Hand oder per Texterkennung übernommen. Vor der Verwendung mit dem Bescheid vergleichen.']}],
   fuss:['Prüfbericht zum Grundbesitzwert',az].filter(Boolean).join(', ')});
-  L.textContent=await sichereDatei(dateiname('Prüfbericht',$('b-obj').value.trim()||o?.e.name,az)+'.pdf',pdf,'application/pdf')||''}
+  L.textContent=await sichereDatei(dateiname('Prüfbericht',$('b-obj').value.trim()||(o?titel(o.p,o.e):''),az)+'.pdf',pdf,'application/pdf')||''}
  catch(x){console.warn(x);L.textContent='Der Bericht ließ sich nicht speichern.'}finally{b.disabled=ber.leer}};
 $('bcopy').onclick=async()=>{const b=$('bcopy');try{await navigator.clipboard.writeText(berText);b.textContent='Kopiert'}catch{b.textContent='Kopieren nicht möglich'}setTimeout(()=>b.textContent='Als Text kopieren',2000)};
 $('ueber').onclick=()=>{const b=zahlB(),c=b.code,t=c[0]==='4'?'etw':+c[0]>4?'son':c[0]==='2'?'dhh':c[0]==='3'?'rmh':c.length>4?'zfh':'efh',T=x=>x==null||Number.isNaN(x)?'':String(x).replace('.',',');
@@ -224,10 +224,11 @@ $('ueber').onclick=()=>{const b=zahlB(),c=b.code,t=c[0]==='4'?'etw':+c[0]>4?'son
  if(t==='etw'){s.wart=c;s.wf=T(b.wf??(b.bgf?Math.round(b.bgf/1.55*1000)/1000:null))}else s.bgf=T(b.bgf);
  if(t==='son')s.sart=c;else if(t!=='etw'){const x=+c[2];s.kel=x<2?'1':'0';s.ges=String(x%2);s.dach=c[3]}
  vorher=read();fill(s);$('clear').textContent='Rückgängig';sicht('r');location.hash='rechner';scrollTo(0,0)};
-const SICHT={w:'bewerten',p:'faelle',d:'einheit',v:'vergleichswert',r:'rechner',e:'ertragswert',b:'bescheid',x:'erbschaft'};
+const SICHT={w:'bewerten',p:'faelle',d:'einheit',v:'vergleichswert',r:'rechner',e:'ertragswert',b:'bescheid',x:'projekt'};
 function sicht(v){for(const k in SICHT){$('h'+k).hidden=$('m'+k).hidden=k!==v;$('v-'+k)?.setAttribute('aria-pressed',k===v||k==='p'&&(v==='d'||v==='x')||k==='w'&&['v','r','e'].includes(v))}
  if(v==='b')pruefB();if(v!=='r')$('bar').hidden=true;if(v!=='e')$('e-bar').hidden=true;if(v!=='v')$('g-bar').hidden=true}
-const route=()=>sicht(Object.keys(SICHT).find(k=>'#'+SICHT[k]===location.hash)||'w');
+// Erbschaft ist ein Reiter der Projektseite
+const route=()=>sicht(location.hash==='#erbschaft'?'x':Object.keys(SICHT).find(k=>'#'+SICHT[k]===location.hash)||'w');
 for(const k in SICHT)if($('v-'+k))$('v-'+k).onclick=()=>{location.hash=SICHT[k];sicht(k)};
 addEventListener('hashchange',route);
 

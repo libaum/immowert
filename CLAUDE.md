@@ -12,10 +12,11 @@ Eine Codebasis für beide Systeme: Entwickelt, angezeigt und debuggt wird unter 
 - Formular „Sachwert“ (`#rechner`): Gebäudearten 1.01 bis 18.2, Stichtage ab 2023.
 - Formular „Ertragswert“ (`#ertragswert`): Mietwohn-, gemischt genutzte und Geschäftsgrundstücke, Stichtage ab 2023.
 - Reiter „Bescheid prüfen“: Zahlen eintippen oder aus Foto/PDF ablesen lassen (Texterkennung auf dem Gerät, ohne Internet), dann mit eigenen Angaben vergleichen (nur Sachwertverfahren).
-- Reiter „Fälle“: Projekte mit Einheiten, Detailansicht mit Unterreitern (`#einheit`), Erbschaft je Projekt (`#erbschaft`), Vergleich, Summen, Sicherung als JSON. Prüfbericht als PDF im Reiter „Bescheid prüfen“.
+- Reiter „Fälle“: Liste der Projekte. Ein Projekt ist eine Familie oder ein Mandant, darin Häuser, darin Einheiten. Projektseite mit den Reitern „Immobilien“ (`#projekt`) und „Erbschaft“ (`#erbschaft`), Details einer Einheit (`#einheit`), Vergleich, Summen, Verschieben, Sicherung als JSON. Prüfbericht als PDF im Reiter „Bescheid prüfen“.
 - `node --test tests/*.test.mjs`: Rechenkerne und Prüfung, mit amtlichen Beispielen aus dem Ländererlass und einem erfundenen Bescheid.
 - `tests/test_app.py`: Playwright-Test der Oberfläche.
 - `tests/test_faelle.py`: Fälle, Details, Sicherung und PDF in der Oberfläche. `tests/test_daten.py`: Fälle überleben Neustart und Update.
+- `tests/test_projekt.py`: Projektseite, Häuser, Verschieben, Übernahme alter Sicherungen.
 - `tests/test_bescheid.py`: Vergleich des Bescheids mit eigenen Angaben.
 - `tests/test_einstieg.py`: jede Immobilienart führt zum richtigen Verfahren.
 - `tests/test_vergleich.py`: Vergleichswert in der Oberfläche, auch in Fällen und Erbschaft.
@@ -42,7 +43,7 @@ Eine Codebasis für beide Systeme: Entwickelt, angezeigt und debuggt wird unter 
 - Eurobeträge werden in jedem Schritt zugunsten des Steuerpflichtigen auf volle Euro gerundet (H B 177 ErbStH 2019): Werte mit `ab()`, Abzüge mit `auf()`.
 - Vervielfältiger: vier Nachkommastellen für Stichtage ab 2025, davor zwei (§ 265 Abs. 16).
 
-- `app/js/faelle.js`: Datenhaltung für Projekte und Einheiten (localStorage `faelle-v1`), ohne Oberfläche. Formulare speichern nur über `lies()`/`schreib()`: in die offene Einheit oder den freien Bereich. `app/js/faelle-ui.js`: Reiter, Details, Dialog.
+- `app/js/faelle.js`: Datenhaltung für Projekte und Einheiten (localStorage `faelle-v1`), ohne Oberfläche. Das Haus steht als Name (`haus`) an der Einheit, alte Fälle ohne Haus bekommen den Projektnamen. Heißt die einzige Einheit „Ganzes Haus“, zeigt die Oberfläche nur das Haus. Formulare speichern nur über `lies()`/`schreib()`: in die offene Einheit oder den freien Bereich. `app/js/faelle-ui.js`: Reiter, Details, Dialog.
 - `app/js/bericht.js`: PDF mit pdf-lib, rechnet nichts. `app/js/sichern.js`: Speichern-Dialog im Programm (Rust-Befehl `speichern`), Download im Browser.
 - `app/js/scan.js`: Text aus Fotos (Tesseract) und PDFs (Textebene, sonst Tesseract). `app/js/ablesen.js`: ordnet den Text den Feldern zu, reine Funktion, rechnet und korrigiert nichts.
 - `app/lesen/`: Tesseract, deutsche Sprachdaten und PDF.js, Versionen in `app/lesen/README.md`.

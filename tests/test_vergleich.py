@@ -46,8 +46,8 @@ with sync_playwright() as p:
     for k, w in (("gf", "800"), ("brw", "450"), ("mz", "125"), ("mn", "1.000")): page.fill(f"#g-{k}", w)
     assert t("#g-big") == "301.000 €" and "125/1.000" in t("#g-steps")
     page.uncheck("#g-nurGeb"); assert t("#g-big") == "256.000 €"  # ausgeblendete Felder rechnen nicht mit
-    page.click("#v-p"); assert "256.000 €, Vergleichswert" in t("#projekte"), t("#projekte")
-    page.click("#projekte button:text-is('Details')"); page.click("#dteile [data-t=u]")
+    page.click("#v-p"); page.click(".pz"); assert "256.000 €" in t("#xhaus") and "Vergleichswert" in t("#xhaus"), t("#xhaus")
+    page.click("#xhaus .lk"); page.click("#dteile [data-t=u]")
     assert t("#dwert") == "256.000 €" and "Vergleichswertverfahren" in t("#dproj") and "3.200 €" in t("#dinhalt"), t("#dinhalt")
     if bilder: page.screenshot(path=bilder / "vergleich-details.png", full_page=True)
     page.click("#dbear"); assert page.evaluate("location.hash") == "#vergleichswert"
@@ -55,14 +55,14 @@ with sync_playwright() as p:
     # Neu laden auf einer anderen Seite darf den gespeicherten Wert nicht löschen
     for h in ("faelle", "bewerten"):
         page.evaluate(f"location.hash='{h}'"); page.reload(); page.click("#v-p")
-        assert "256.000 €, Vergleichswert" in t("#projekte"), t("#projekte")
-    page.click("#projekte button:text-is('Bearbeiten')"); page.wait_for_selector("#mv", state="visible")
+        assert "256.000 €" in t("#projekte"), t("#projekte")
+    page.click(".pz"); page.click("#xhaus button:text-is('Bearbeiten')"); page.wait_for_selector("#mv", state="visible")
 
     # Vergleichspreise: Durchschnitt, ein Preis warnt, neu laden behält alles
     page.click("label:has(#g-t-preise)"); page.fill("#g-p1", "300.000"); assert "angreifbar" in t("#g-mittel")
     page.fill("#g-p2", "330.000"); page.fill("#g-p4", "315.001"); assert t("#g-big") == "315.000 €"
     page.reload(); page.wait_for_function("document.querySelector('#g-big').textContent.includes('315')")
-    page.click("#v-p"); page.click("#projekte button:text-is('Erbschaft')"); page.select_option('#f-stand', index=1)
+    page.click("#v-p"); page.click(".pz"); page.click("#xteile [data-h=erbschaft]"); page.select_option('#f-stand', index=1)
     assert "315.000" in t("#mx"), "Vergleichswert fehlt in der Erbschaft"
     for h in ("faelle", "einheit", "vergleichswert", "erbschaft"):
         page.evaluate(f"location.hash='{h}'"); x = t("body")

@@ -6,6 +6,7 @@ Rechner für den Grundbesitzwert von Immobilien nach dem Bewertungsgesetz, etwa 
 
 - Vergleichswert, Sachwert und Ertragswert mit vollständigem Rechenweg, Stichtage ab 2023
 - Sachwert-Bescheid des Finanzamts mit eigenen Angaben vergleichen und sehen, was jede Abweichung in Euro ausmacht, auch aus Foto oder PDF
+- Fälle je Familie speichern, mit allen Häusern und Wohnungen und der Erbschaft dazu
 - Nießbrauch, Erbfolge und Erbschaftsteuer als Überschlag
 
 Alle Eingaben bleiben im Browser auf dem eigenen Gerät. Auch die Texterkennung läuft dort.

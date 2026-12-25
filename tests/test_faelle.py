@@ -34,7 +34,7 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as tmp:
         for rest in ('null', 'undefined', 'NaN', '[object'): assert rest not in page.inner_text('body').split(), (n, rest)
         _bild(n)
     t, v = page.inner_text, page.input_value
-    page.goto(URL)
+    page.goto(URL + "#rechner")
 
     # Freie Eingaben sichern
     page.fill("#wf", "80")
@@ -77,7 +77,7 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as tmp:
 
     # Ertragswert in eigener Einheit
     page.click("#v-p"); page.click("text=Einheit hinzufügen"); page.select_option("#dv", ""); page.fill("#de", "Laden"); page.click("#dform .p")
-    page.click("#v-e"); assert v("#e-gf") == ""
+    page.evaluate("location.hash='ertragswert'"); page.wait_for_selector("#me", state="visible"); assert v("#e-gf") == ""
     for k, x in ERTRAG.items(): page.fill(f"#e-{k}", x)
     page.click("#v-p"); page.click("text=Details >> nth=2"); page.wait_for_selector("#md", state="visible")
     assert "Ertragswertverfahren" in t("#dproj") and "Jahresmiete" in t(".eck")
@@ -159,7 +159,7 @@ with sync_playwright() as p, tempfile.TemporaryDirectory() as tmp:
     Path(f"{tmp}/x.json").write_text("{}"); page.set_input_files("#pladen", f"{tmp}/x.json"); page.wait_for_function("/keine Sicherung/.test(document.getElementById('ptext').textContent)")
 
     # Schließen führt zurück zum freien Rechnen mit Beispielwerten
-    page.click("#fallzu"); page.click("#v-r"); assert t("#big") == "257.258 €"
+    page.click("#fallzu"); page.evaluate("location.hash='rechner'"); page.wait_for_selector("#mr", state="visible"); assert t("#big") == "257.258 €"
     page.set_viewport_size({"width": 375, "height": 800})
     for h in ("faelle", "rechner", "bescheid"):
         page.goto(URL + "#" + h); assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"), h

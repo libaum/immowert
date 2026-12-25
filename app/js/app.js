@@ -41,7 +41,7 @@ function show(){
  $('hgm').textContent=gart.startsWith('tief')?'Länge × Breite des Stellplatzes, wird mit 1,55 umgerechnet':'Brutto-Grundfläche';
  $('hbgf').textContent=etw?'Nur die Fläche dieser Einheit, Außenmaße':'Alle Geschosse samt Keller und nutzbarem Dachgeschoss, Außenmaße';
  $('harts').textContent=`Gebäudeart ${code} nach Anlage 24, Gesamtnutzungsdauer ${G} Jahre`;
- $('vtext').textContent=son?'Es lässt sich eine ortsübliche Miete ermitteln (dann gilt für Geschäfts- und gemischt genutzte Grundstücke der Reiter Ertragswert)':'Es gibt einen Vergleichswert vom Gutachterausschuss oder Finanzamt (dann gilt das Vergleichswertverfahren)';
+ $('vtext').textContent=son?'Es lässt sich eine ortsübliche Miete ermitteln (dann gilt für Geschäfts- und gemischt genutzte Grundstücke das Ertragswertverfahren)':'Es gibt einen Vergleichswert vom Gutachterausschuss oder Finanzamt (dann gilt das Vergleichswertverfahren)';
  $('fabj').hidden=!$('abr').checked;$('wvgl').hidden=!$('vgl').checked;
  const off=k=>k==='idx'&&!(v.jahr>LETZTES_JAHR)||k==='abj'&&!$('abr').checked||k==='wf'&&!perWf||k==='bgf'&&perWf||k==='gm'&&!gart||k==='idxg'&&!idxg||k==='gb'&&(!gart||gart.startsWith('tief'))||(k==='mz'||k==='mn')&&!etw&&!son;
  TXT.forEach(k=>{v[k]=num($(k).value,'f' in $(k).dataset)});
@@ -183,10 +183,10 @@ $('ueber').onclick=()=>{const b=zahlB(),c=b.code,t=c[0]==='4'?'etw':+c[0]>4?'son
  if(t==='etw'){s.wart=c;s.wf=T(b.wf??(b.bgf?Math.round(b.bgf/1.55*1000)/1000:null))}else s.bgf=T(b.bgf);
  if(t==='son')s.sart=c;else if(t!=='etw'){const x=+c[2];s.kel=x<2?'1':'0';s.ges=String(x%2);s.dach=c[3]}
  vorher=read();fill(s);$('clear').textContent='Rückgängig';sicht('r');location.hash='rechner';scrollTo(0,0)};
-const SICHT={p:'faelle',d:'einheit',v:'vergleichswert',r:'rechner',e:'ertragswert',b:'bescheid',x:'erbschaft'};
-function sicht(v){for(const k in SICHT){$('h'+k).hidden=$('m'+k).hidden=k!==v;$('v-'+k)?.setAttribute('aria-pressed',k===v||k==='p'&&(v==='d'||v==='x'))}
+const SICHT={w:'bewerten',p:'faelle',d:'einheit',v:'vergleichswert',r:'rechner',e:'ertragswert',b:'bescheid',x:'erbschaft'};
+function sicht(v){for(const k in SICHT){$('h'+k).hidden=$('m'+k).hidden=k!==v;$('v-'+k)?.setAttribute('aria-pressed',k===v||k==='p'&&(v==='d'||v==='x')||k==='w'&&['v','r','e'].includes(v))}
  if(v!=='r')$('bar').hidden=true;if(v!=='e')$('e-bar').hidden=true;if(v!=='v')$('g-bar').hidden=true}
-const route=()=>sicht(Object.keys(SICHT).find(k=>'#'+SICHT[k]===location.hash)||'r');
+const route=()=>sicht(Object.keys(SICHT).find(k=>'#'+SICHT[k]===location.hash)||'w');
 for(const k in SICHT)if($('v-'+k))$('v-'+k).onclick=()=>{location.hash=SICHT[k];sicht(k)};
 addEventListener('hashchange',route);
 
@@ -195,7 +195,7 @@ const druck=(k,x)=>['code','jahr','bau'].includes(k)?String(x):x.toLocaleString(
 $('datei').onchange=async e=>{const files=[...e.target.files];e.target.value='';if(!files.length)return;const L=$('lage');
  ctl=new AbortController();const my=ctl;$('stop').hidden=false;$('datei').disabled=true;
  try{const{werte,unsicher:u,verfahren}=ablesen(await texte(files,my.signal,t=>{if(!my.signal.aborted)L.textContent=t})),k=KEYS.filter(k=>k in werte);
-  if(verfahren==='ertragswert'||verfahren==='vergleichswert')L.textContent=`Das ist ein ${verfahren==='ertragswert'?'Ertragswert':'Vergleichswert'}verfahren. Hier lässt sich bisher nur das Sachwertverfahren prüfen, im Reiter „${verfahren==='ertragswert'?'Ertragswert':'Vergleichswert'}“ kannst du es selbst nachrechnen.`;
+  if(verfahren==='ertragswert'||verfahren==='vergleichswert')L.textContent=`Das ist ein ${verfahren==='ertragswert'?'Ertragswert':'Vergleichswert'}verfahren. Hier lässt sich bisher nur das Sachwertverfahren prüfen, unter „Bewerten“ kannst du es selbst nachrechnen.`;
   else if(!k.length)L.textContent='Es waren keine passenden Zahlen zu erkennen. Versuche ein schärferes, gerade aufgenommenes Foto der Berechnungsseite.';
   else{B=Object.fromEntries(k.map(k=>[k,druck(k,werte[k])]));unsicher=u;saveB();zeigB();L.textContent=`${k.length} Zahlen abgelesen. Bitte mit dem Papier vergleichen, auch ein Lesefehler sieht wie eine Abweichung aus.`}
  }catch(x){console.warn(x);L.textContent=my.signal.aborted?'Abgebrochen':'Diese Datei lässt sich nicht lesen. Nimm JPG, PNG oder PDF.'}

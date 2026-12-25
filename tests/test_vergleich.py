@@ -35,7 +35,7 @@ with sync_playwright() as p:
 
     # Eigener Fall: Faktor je m², Wert erscheint in Fällen und Details
     page.evaluate("location.hash='faelle'"); page.click("#pneu"); page.fill("#dn", "Testhaus"); page.fill("#de", "Wohnung"); page.click("#dform button[type=submit]")
-    page.click("#v-v"); page.click("label:has(#g-t-flaeche)")
+    page.click("#mw label:has(#w-etw)"); page.click("label:has(#w-ja)"); page.click("#w-weiter"); page.click("label:has(#g-t-flaeche)")
     page.fill("#g-jahr", "2026"); page.fill("#g-wf", "80"); assert "Vergleichsfaktor" in t("#g-msg")
     page.fill("#g-fakw", "3.200"); assert t("#g-big") == "256.000 €"
     page.fill("#g-dat", "2022"); assert "über drei Jahre" in t("#g-warn")

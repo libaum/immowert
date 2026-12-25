@@ -19,7 +19,7 @@ with sync_playwright() as p:
     page = p.chromium.launch(executable_path=os.environ.get("CHROMIUM")).new_page()
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
-    page.goto(f"http://127.0.0.1:{server.server_port}/", wait_until="domcontentloaded")
+    page.goto(f"http://127.0.0.1:{server.server_port}/#rechner", wait_until="domcontentloaded")
     page.wait_for_function("document.querySelector('#big').textContent.includes('257')")
     assert page.inner_text("#big") == "257.258 €"
 
@@ -45,7 +45,7 @@ with sync_playwright() as p:
     assert "× 189,1 ÷ 100" in page.inner_text("#steps"), page.inner_text("#steps")
 
     # Ertragswert: Beispiel aus dem Ländererlass Rz. 17 über das Formular
-    page.click("#v-e")
+    page.evaluate("location.hash='ertragswert'"); page.wait_for_selector("#me", state="visible")
     assert page.is_visible("#me") and not page.is_visible("#mr")
     page.fill("#e-jahr", "2023")
     assert page.inner_text("#e-big") == "1.545.152 €", page.inner_text("#e-steps")

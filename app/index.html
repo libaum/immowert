@@ -23,16 +23,16 @@ header p{margin-top:8px}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 button{font:600 16px Inter,system-ui,sans-serif;min-height:44px;padding:8px 18px;border:2px solid currentColor;background:none;color:inherit;border-radius:4px;cursor:pointer}
 button.p{background:var(--mink);color:var(--mint);border-color:var(--mink)}button:disabled{opacity:.5;cursor:default}
-.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:760px;margin-bottom:14px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:460px;margin-bottom:14px}
 .fall{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin-bottom:24px;font-size:15px}.fall #fall{overflow-wrap:anywhere}
-@media(min-width:680px){.kopf{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}.kopf .tabs{flex:0 0 auto;grid-template-columns:repeat(5,auto);margin:0}.kopf .tabs button{padding-inline:12px}.kopf .fall{margin:0;flex-wrap:nowrap;justify-content:flex-end}.fall button{white-space:nowrap;flex:none}.fall #fall{text-align:right;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}}
+@media(min-width:680px){.kopf{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}.kopf .tabs{flex:0 0 auto;grid-template-columns:repeat(3,auto);margin:0}.kopf .tabs button{padding-inline:12px}.kopf .fall{margin:0;flex-wrap:nowrap;justify-content:flex-end}.fall button{white-space:nowrap;flex:none}.fall #fall{text-align:right;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}}
 @media(min-width:680px) and (max-width:839px){.fall.frei #fall{display:none}}
-@media(min-width:960px){.kopf .tabs{flex-basis:700px;grid-template-columns:repeat(5,minmax(0,1fr))}.kopf .tabs button{padding-inline:6px}}
-.fall button,.klein{min-height:36px;padding:4px 12px;font-size:15px;border-width:1px}.tabs button{border-radius:0;padding-inline:6px;hyphens:auto}@media(max-width:480px){.tabs{grid-template-columns:1fr 1fr}.tabs button:nth-child(n+3){margin-top:-2px}.tabs button:nth-child(odd){margin-left:0!important}.tabs button:nth-child(5){grid-column:1/-1}}.tabs button+button{margin-left:-2px}.tabs [aria-pressed=true]{background:var(--mink);color:var(--mint);border-color:var(--mink)}
+@media(min-width:960px){.kopf .tabs{flex-basis:460px;grid-template-columns:repeat(3,minmax(0,1fr))}.kopf .tabs button{padding-inline:6px}}
+.fall button,.klein{min-height:36px;padding:4px 12px;font-size:15px;border-width:1px}.tabs button{border-radius:0;padding-inline:6px;hyphens:auto}.zur{margin:0 0 10px!important;font-size:15px}.zur a{display:inline-block;padding-block:6px;text-underline-offset:3px}.tabs button+button{margin-left:-2px}.tabs [aria-pressed=true]{background:var(--mink);color:var(--mint);border-color:var(--mink)}
 </style>
 <header><div class="w">
 <div class="kopf">
-<div class="tabs"><button type="button" id="v-p" aria-pressed="false">Fälle</button><button type="button" id="v-v" aria-pressed="false">Vergleichswert</button><button type="button" id="v-r" aria-pressed="true">Sachwert</button><button type="button" id="v-e" aria-pressed="false">Ertragswert</button><button type="button" id="v-b" aria-pressed="false">Bescheid prüfen</button></div>
+<div class="tabs"><button type="button" id="v-w" aria-pressed="true">Bewerten</button><button type="button" id="v-b" aria-pressed="false">Bescheid prüfen</button><button type="button" id="v-p" aria-pressed="false">Fälle</button></div>
 <div class="fall"><span id="fall" role="status"></span><button type="button" id="fallneu">Als Fall speichern</button><button type="button" id="fallzu" hidden>Schließen</button></div>
 </div>
 <div id="hp" hidden>
@@ -55,7 +55,12 @@ button.p{background:var(--mink);color:var(--mint);border-color:var(--mink)}butto
 <p id="f-lage"></p>
 <div class="btns"><button type="button" id="xzur">Alle Fälle</button></div>
 </div>
-<div id="hr">
+<div id="hw">
+<h1>Was für eine Immobilie ist es?</h1>
+<p id="w-text"></p>
+</div>
+<div id="hr" hidden>
+<p class="zur"><a href="#bewerten">Immobilienart ändern</a></p>
 <h1>Sachwert einer Immobilie</h1>
 <p>Grundbesitzwert nach §§ 189–191 BewG, etwa für Erbschaft oder Schenkung</p>
 <div id="big" class="num" aria-live="polite">–</div>
@@ -63,6 +68,7 @@ button.p{background:var(--mink);color:var(--mint);border-color:var(--mink)}butto
 <div class="btns"><button class="p" id="copy" type="button">Berechnung kopieren</button><button id="clear" type="button">Formular leeren</button><button id="demo" type="button">Beispielwerte</button></div>
 </div>
 <div id="hv" hidden>
+<p class="zur"><a href="#bewerten">Immobilienart ändern</a></p>
 <h1>Vergleichswert einer Immobilie</h1>
 <p>Grundbesitzwert nach § 183 BewG für Wohnungen, Ein- und Zweifamilienhäuser</p>
 <div id="g-big" class="num" aria-live="polite">–</div>
@@ -70,6 +76,7 @@ button.p{background:var(--mink);color:var(--mint);border-color:var(--mink)}butto
 <div class="btns"><button class="p" id="g-copy" type="button">Berechnung kopieren</button><button id="g-clear" type="button">Formular leeren</button><button id="g-demo" type="button">Beispielwerte</button></div>
 </div>
 <div id="he" hidden>
+<p class="zur"><a href="#bewerten">Immobilienart ändern</a></p>
 <h1>Ertragswert einer Immobilie</h1>
 <p>Grundbesitzwert nach §§ 184–188 BewG für vermietete Häuser und Gewerbe</p>
 <div id="e-big" class="num" aria-live="polite">–</div>
@@ -120,7 +127,31 @@ legend{float:left;font-weight:600;padding:0;width:100%}legend span{font-weight:4
 .all{background:none;padding:0 0 14px}
 .sum{display:flex;justify-content:space-between;gap:12px;font-weight:600;margin-top:18px;padding-top:12px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
 </style>
-<main class="w" id="mr">
+<main class="w" id="mw">
+<form id="w-form" autocomplete="off">
+<section><h2>Art der Immobilie</h2>
+<p class="sub">Es zählt, wie die Immobilie am Todestag oder am Tag der Schenkung genutzt wurde. Die Prozente beziehen sich auf die Wohn- und Nutzfläche.</p>
+<div class="typ" role="radiogroup" aria-label="Art der Immobilie"><label><input type="radio" name="w-art" id="w-etw" value="etw"><b>Eigentumswohnung</b></label><label><input type="radio" name="w-art" id="w-haus" value="haus"><b>Ein- oder Zweifamilienhaus, auch Reihenhaus</b></label><label><input type="radio" name="w-art" id="w-miet" value="miet"><b>Mietshaus, über 80 % Wohnen</b></label><label><input type="radio" name="w-art" id="w-gemischt" value="gemischt"><b>Wohnen und Gewerbe gemischt</b></label><label><input type="radio" name="w-art" id="w-geschaeft" value="geschaeft"><b>Geschäftshaus, über 80 % Gewerbe</b></label><label><input type="radio" name="w-art" id="w-teil" value="teil"><b>Einzelner Laden oder Büro in geteiltem Haus</b></label><label><input type="radio" name="w-art" id="w-sonst" value="sonst"><b>Anderes Gebäude</b></label><label><input type="radio" name="w-art" id="w-leer" value="leer"><b>Unbebautes Grundstück</b></label></div>
+</section>
+<section id="w-frage" hidden><h2 id="w-ft"></h2>
+<p class="sub" id="w-fh"></p>
+<div class="typ" role="radiogroup" aria-labelledby="w-ft"><label><input type="radio" name="w-antwort" id="w-ja" value="ja"><b>Ja</b></label><label><input type="radio" name="w-antwort" id="w-nein" value="nein"><b>Nein</b></label></div>
+</section>
+<section id="w-ziel" aria-live="polite" hidden><h2 id="w-name"></h2>
+<p id="w-grund"></p>
+<div class="btns"><button type="button" class="p" id="w-weiter"></button></div>
+</section>
+<section id="w-boden" hidden><h2>Fläche mal Bodenrichtwert</h2>
+<p>Für unbebaute Grundstücke gibt es hier noch kein eigenes Formular. Der Wert ist die Fläche mal dem Bodenrichtwert (§ 179 BewG), den du im <a href="https://www.bodenrichtwerte-boris.de">BORIS-Portal</a> findest.</p>
+</section>
+</form>
+<aside><h2>Die drei Verfahren</h2>
+<p class="n"><strong>Vergleichswert:</strong> Was kosten ähnliche Immobilien?</p>
+<p class="n"><strong>Ertragswert:</strong> Was bringt die Miete ein?</p>
+<p class="n"><strong>Sachwert:</strong> Was kosten Boden und Gebäude, abzüglich Alter?</p>
+<p class="n">Das Verfahren ist gesetzlich vorgegeben, du kannst es nicht frei wählen (<a href="https://www.gesetze-im-internet.de/bewg/__182.html">§ 182 BewG</a>). Du hast schon einen Bescheid? Dann geh zu <a href="#bescheid">Bescheid prüfen</a>.</p>
+</aside></main>
+<main class="w" id="mr" hidden>
 <form id="form" autocomplete="off">
 <section><h2>Was wird bewertet?</h2>
 <p class="sub">Die Auswahl bestimmt Kostentabelle, Nutzungsdauer und Wertzahl. Für Wohnungen, Ein- und Zweifamilienhäuser gilt der Sachwert nur, wenn kein <a href="#vergleichswert">Vergleichswert</a> vorliegt (§ 182 BewG).</p>
@@ -246,7 +277,7 @@ aside .n{font-size:15px;margin-top:16px}
 <main class="w" id="me" hidden>
 <form id="e-form" autocomplete="off">
 <section><h2>Was wird bewertet?</h2>
-<p class="sub">Die Anteile zählen nach Wohn- und Nutzfläche. Ein- und Zweifamilienhäuser und Eigentumswohnungen gehören in den Reiter Sachwert.</p>
+<p class="sub">Die Anteile zählen nach Wohn- und Nutzfläche. Ein- und Zweifamilienhäuser und Eigentumswohnungen werden mit dem <a href="#bewerten">Vergleichswert oder Sachwert</a> bewertet.</p>
 <div class="typ" role="radiogroup" aria-label="Grundstücksart"><label><input type="radio" name="e-art" id="e-t-miet" value="miet"><b>Mietwohnhaus, über 80 % Wohnen</b></label><label><input type="radio" name="e-art" id="e-t-gemischt" value="gemischt"><b>Wohnen und Gewerbe gemischt</b></label><label><input type="radio" name="e-art" id="e-t-geschaeft" value="geschaeft"><b>Geschäftshaus, über 80 % Gewerbe</b></label></div>
 <div class="g"><div class="f" id="e-f-code"><label for="e-code">Gebäudeart</label><select id="e-code"><option value="5.2">Bank oder Geschäftshaus mit Wohnanteil</option><option value="5.3">Bank oder Geschäftshaus ohne Wohnanteil</option><option value="6.1">Bürogebäude, Verwaltungsgebäude</option><option value="7.1">Gemeindezentrum, Vereinsheim</option><option value="7.2">Saalbau, Veranstaltungsgebäude</option><option value="8.1">Kindergarten</option><option value="8.2">Schule, Hochschule</option><option value="8.3">Sonderschule</option><option value="9.1">Wohnheim, Internat</option><option value="9.2">Alten- oder Pflegeheim</option><option value="10.1">Krankenhaus, Klinik</option><option value="10.2">Tagesklinik, Ärztehaus</option><option value="11.1">Hotel, Gaststätte</option><option value="12.1">Einfeldsporthalle</option><option value="12.2">Dreifeld- oder Mehrzweckhalle</option><option value="12.3">Tennishalle</option><option value="12.4">Freizeitbad, Kur- oder Heilbad</option><option value="13.1">Verbrauchermarkt</option><option value="13.2">Kauf- oder Warenhaus</option><option value="13.3">Autohaus ohne Werkstatt</option><option value="15.1">Werkstatt, eingeschossig</option><option value="15.2">Werkstatt, mehrgeschossig ohne Hallenanteil</option><option value="15.3">Werkstatt, mehrgeschossig, hoher Hallenanteil</option><option value="15.4">Produktionsgebäude, Massivbau</option><option value="15.5">Produktionsgebäude, Skelettbau</option><option value="16.1">Kaltlager ohne Mischnutzung</option><option value="16.2">Lager mit bis zu 25 % Mischnutzung</option><option value="16.3">Lager mit mehr als 25 % Mischnutzung</option><option value="17.1">Museum</option><option value="17.2">Theater</option><option value="17.3">Sakralbau</option><option value="17.4">Friedhofsgebäude</option><option value="18.1">Reithalle</option><option value="18.2">Scheune, frühere landwirtschaftliche Halle</option></select></div></div>
 <p class="hint" id="e-harts"></p>
@@ -352,7 +383,7 @@ if(location.protocol==='file:')document.getElementById('msg').textContent='Bitte
 <section id="niess" data-teil="n"><h2>Nießbrauch oder Wohnrecht</h2>
 <p class="sub">Behält jemand bei der Übertragung ein Nutzungsrecht, sinkt der Wert, auf den Steuer anfällt.</p>
 <form id="n-form" autocomplete="off"><div class="g"><div class="f" id="n-f-recht"><label for="n-recht">Vorbehaltenes Recht</label><select id="n-recht"><option value="">Keines</option><option value="niess">Nießbrauch</option><option value="wohn">Wohnrecht</option></select><small></small></div><div class="f" id="n-f-wert"><label for="n-wert" id="n-l-wert">Anderer Grundbesitzwert</label><div class="u"><input type="text" inputmode="decimal" id="n-wert"><span>€</span></div><small id="n-h-wert"></small></div></div>
-<p class="sub" id="n-ohne">Dafür braucht es zuerst eine vollständige Berechnung im Reiter Sachwert oder Ertragswert.</p>
+<p class="sub" id="n-ohne">Dafür braucht es zuerst eine vollständige Berechnung unter „Bearbeiten“.</p>
 <div id="n-innen" hidden><div class="g">
 <div class="f" id="n-f-ertrag"><label for="n-ertrag" id="n-l-ertrag">Jahresmiete</label><div class="u"><input type="text" inputmode="decimal" id="n-ertrag"><span>€</span></div><small id="n-h-ertrag"></small></div>
 <div class="f" id="n-f-kosten"><label for="n-kosten" id="n-l-kosten">Kosten des Berechtigten</label><div class="u"><input type="text" inputmode="decimal" id="n-kosten"><span>€</span></div><small id="n-h-kosten">Was er pro Jahr selbst trägt, ohne umgelegte Betriebskosten</small></div>
@@ -367,7 +398,7 @@ if(location.protocol==='file:')document.getElementById('msg').textContent='Bitte
 <p id="n-msg" role="status"></p><div id="n-ergebnis"></div></div></form></section>
 <section id="steuer" data-teil="t"><h2>Schenkungsteuer</h2>
 <p class="sub">Überschlag, wenn dieses Haus oder diese Wohnung zu Lebzeiten an eine Person geht. Die Erbschaft rechnest du für das ganze Projekt, oben über „Erbschaft“.</p>
-<form id="t-form" autocomplete="off"><p class="sub" id="t-ohne">Dafür braucht es zuerst eine vollständige Berechnung im Reiter Sachwert oder Ertragswert.</p>
+<form id="t-form" autocomplete="off"><p class="sub" id="t-ohne">Dafür braucht es zuerst eine vollständige Berechnung unter „Bearbeiten“.</p>
 <div id="t-innen" hidden><div class="g">
 <div class="f" id="t-f-verw"><label for="t-verw" id="t-l-verw">Wer wird beschenkt?</label><select id="t-verw"><option value="">Bitte wählen</option></select><small></small></div>
 <div class="f" id="t-f-nutzung"><label for="t-nutzung" id="t-l-nutzung">Nutzung des Hauses</label><select id="t-nutzung"><option value="">Bitte wählen</option><option value="miete">Zum Wohnen vermietet</option><option value="selbst">Familienheim, selbst bewohnt</option><option value="andere">Anders, etwa Gewerbe oder Leerstand</option></select><small></small></div>
@@ -442,6 +473,7 @@ dialog form{display:grid;gap:16px}dialog select,dialog input{width:100%}
 <div class="f" id="dfv"><label for="dv">Angaben zu Grundstück und Gebäude</label><select id="dv"></select><small>Wohnfläche, Miete und Miteigentumsanteil trägst du je Einheit selbst ein.</small></div>
 <div class="btns"><button class="p" type="submit">Speichern</button><button type="button" id="dab">Abbrechen</button></div>
 </form></dialog>
+<script type="module" src="js/einstieg.js"></script>
 <script type="module" src="js/vergleich.js"></script>
 <script type="module" src="js/ertrag.js"></script>
 <script type="module" src="js/faelle-ui.js"></script></body></html>

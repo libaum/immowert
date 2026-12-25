@@ -35,7 +35,7 @@ function zeige(){leiste();if(location.hash==='#einheit')details();if(location.ha
    el('div',{className:'btns'},el('button',{type:'button',on:()=>dialog('einheit',p)},'Einheit hinzufügen'),p.einheiten.length?el('button',{type:'button',ariaLabel:`Erbschaft für ${p.name}`,on:()=>{if(o?.p!==p)F.oeffne(p.einheiten[0].id);gehe('erbschaft')}},'Erbschaft'):null,el('button',{type:'button',ariaLabel:`Projekt ${p.name} löschen`,on:()=>weg(p)},'Projekt löschen')))}))}
 
 const SEITE={s:'rechner',e:'ertragswert',v:'vergleichswert'},NAME={s:'Sachwert',e:'Ertragswert',v:'Vergleichswert'};
-const formular=e=>e.erg.b&&F.wert(e)==null?'bescheid':SEITE[e.zuletzt];
+const formular=e=>e.erg.b&&F.wert(e)==null?'bescheid':e.s||e.e||e.v?SEITE[e.zuletzt]:'bewerten';
 const zelle=(t,z)=>el(t,{},z);
 /** Tabelle mit allen Einheiten eines Projekts, Angaben wie eingetippt */
 function vergleich(p){const zahl=x=>+String(x??'').replace(/\./g,'').replace(',','.');
@@ -81,7 +81,7 @@ const felder=()=>{$('dfn').hidden=!!$('dp').value;$('dn').required=!$('dp').valu
 $('dp').onchange=felder;
 $('dab').onclick=()=>$('dialog').close();
 $('dform').onsubmit=e=>{e.preventDefault();const pid=$('dp').value||F.neuesProjekt($('dn').value).id;
- if(art==='uebernehmen')F.uebernimm(pid,$('de').value);else{const x=F.neueEinheit(pid,$('de').value,$('dfv').hidden?null:$('dv').value);F.oeffne(x.id);gehe(SEITE[x.zuletzt])}
+ if(art==='uebernehmen')F.uebernimm(pid,$('de').value);else{const x=F.neueEinheit(pid,$('de').value,$('dfv').hidden?null:$('dv').value);F.oeffne(x.id);gehe(formular(x))}
  $('dialog').close();zeige()};
 
 $('fallneu').onclick=()=>dialog('uebernehmen');

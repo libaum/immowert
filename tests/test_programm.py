@@ -12,7 +12,7 @@ addEventListener('error', e => fehler.push(String(e.message))); addEventListener
 addEventListener('load', async () => { const $ = i => document.getElementById(i), r = {}; try {
  await new Promise(r => setTimeout(r, 500)); await document.fonts.ready;
  r.ort = location.origin; r.schriften = [...document.fonts].filter(f => f.status === 'loaded').length;
- r.sachwert = $('big').textContent; $('v-e').click(); r.ertragswert = $('e-big').textContent; $('v-b').click(); r.lesen = {};
+ r.sachwert = $('big').textContent; location.hash = 'ertragswert'; r.ertragswert = $('e-big').textContent; $('v-b').click(); r.lesen = {};
  window.requestAnimationFrame = () => 0; // wie bei verdecktem Fenster, das Lesen muss trotzdem laufen
  for (const [name, b] of Object.entries(DATEIEN)) { $('bleer').click(); const t = new DataTransfer(), t0 = Date.now();
   t.items.add(new File([Uint8Array.from(atob(b), c => c.charCodeAt(0))], name, {type: name.endsWith('pdf') ? 'application/pdf' : 'image/jpeg'}));

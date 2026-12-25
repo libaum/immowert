@@ -6,14 +6,16 @@ Eine Codebasis für beide Systeme: Entwickelt, angezeigt und debuggt wird unter 
 
 ## Stand
 - Reines HTML/CSS/JS mit ES-Modulen, kein Build-Schritt. Braucht einen lokalen Server: `python3 -m http.server 8000 --bind 127.0.0.1 --directory app`, dann http://127.0.0.1:8000 (Doppelklick auf `app/index.html` geht nicht).
-- Reiter „Vergleichswert“: Vergleichspreise oder Vergleichsfaktoren, Stichtage ab 2023.
-- Reiter „Sachwert“: Gebäudearten 1.01 bis 18.2, Stichtage ab 2023.
-- Reiter „Ertragswert“: Mietwohn-, gemischt genutzte und Geschäftsgrundstücke, Stichtage ab 2023.
+- Drei Reiter: „Bewerten“, „Bescheid prüfen“, „Fälle“. „Bewerten“ (`#bewerten`) fragt nach der Immobilie und öffnet das Verfahren nach § 182 BewG.
+- Formular „Vergleichswert“ (`#vergleichswert`): Vergleichspreise oder Vergleichsfaktoren, Stichtage ab 2023.
+- Formular „Sachwert“ (`#rechner`): Gebäudearten 1.01 bis 18.2, Stichtage ab 2023.
+- Formular „Ertragswert“ (`#ertragswert`): Mietwohn-, gemischt genutzte und Geschäftsgrundstücke, Stichtage ab 2023.
 - Reiter „Bescheid prüfen“: Zahlen eintippen oder aus Foto/PDF ablesen lassen (Texterkennung auf dem Gerät, ohne Internet), dann Zeile für Zeile nachrechnen.
 - Reiter „Fälle“: Projekte mit Einheiten, Detailansicht mit Unterreitern (`#einheit`), Erbschaft je Projekt (`#erbschaft`), Vergleich, Summen, Sicherung als JSON. Prüfbericht als PDF im Reiter „Bescheid prüfen“.
 - `node --test tests/*.test.mjs`: Rechenkerne und Prüfung, mit amtlichen Beispielen aus dem Ländererlass und einem erfundenen Bescheid.
 - `tests/test_app.py`: Playwright-Test der Oberfläche.
 - `tests/test_faelle.py`: Fälle, Details, Sicherung und PDF in der Oberfläche. `tests/test_daten.py`: Fälle überleben Neustart und Update.
+- `tests/test_einstieg.py`: jede Immobilienart führt zum richtigen Verfahren.
 - `tests/test_vergleich.py`: Vergleichswert in der Oberfläche, auch in Fällen und Erbschaft.
 - `tests/test_scan.py`: Texterkennung mit erfundenen Bescheiden (digitales PDF, Scan, schiefes Foto).
 - `tests/test_programm.py`: dasselbe im gebauten Programmfenster. Braucht den Build mit `selbsttest` (Befehl steht in der Datei), danach normal neu bauen.
@@ -25,6 +27,7 @@ Eine Codebasis für beide Systeme: Entwickelt, angezeigt und debuggt wird unter 
 - `app/js/tabellen.js`: `RHK` (Anlage 24), `IDX` (Baupreisindex), `gnd()` (Anlage 22), `WA`/`WB` (Anlage 25), `MOD` (verlängerte Restnutzungsdauer laut Ländererlass 2023), `GAR` (Garagen), `PARTS` (Bauteile, Wägungsanteile), `MODS` (Modernisierungspunkte), `gruppe()` (Wohngebäude oder übrige), `BWK`/`instAnteil()` (Anlage 23), `ZINS` (§ 188), `VPI`.
 - `app/js/rechenkern.js`: `rechne()`, `nutzung()`, `wertzahl()`, `kosten()`. Reine Funktionen ohne Oberfläche.
 - `app/js/ertragswert.js`: `ertragswert()`, `vervielfaeltiger()` (Anlage 21), `saetze()` (Anlage 23, indiziert), `zinssatz()`. Reine Funktionen.
+- `app/js/einstieg.js`: Einstieg, Zuordnung von Immobilienart zu Verfahren (IDs mit `w-`).
 - `app/js/vergleichswert.js`: `vergleichswert()` (§ 183), `datenalter()` (§ 177 Abs. 2), reine Funktionen. `app/js/vergleich.js`: Formular (IDs mit `g-`, gespeichert unter `v`).
 - `app/js/niessbrauch.js`: `niessbrauch()` (Kapitalwert nach §§ 13–16), `app/js/niessbrauch-ui.js`: Abschnitt in der Detailansicht, gespeichert je Einheit unter `n`. `app/js/vervielfaeltiger.json`: BMF-Tabelle je Jahr, jeden Herbst ergänzen wie `jahreswerte.json`.
 - `app/js/erbschaftsteuer.js` (Steuer für einen Erwerb) und `app/js/erbfolge.js` (Anteile nach BGB, Pflichtteil): reine Funktionen. Oberfläche: `erbschaftsteuer-ui.js` (Reiter „Schenkung“ in den Details, gespeichert unter `t`), `erbfolge-ui.js` (Erbschaft mit Familie und mehreren Häusern, unter `f` am Projekt, nicht an der Einheit; `f.haeuser` je Einheit-ID), `rechenweg.js` (Tabellen). `niessbrauch-ui.js` reicht Wert und Kapitalwert weiter.

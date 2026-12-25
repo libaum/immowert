@@ -1,6 +1,6 @@
 // Projekte mit Einheiten: Datenhaltung ohne Oberfläche. Alles liegt im lokalen Speicher dieses Geräts.
 // Ist eine Einheit geöffnet, lesen und schreiben die Formulare dort, sonst im freien Bereich.
-// Je Einheit: s Sachwertformular, e Ertragswertformular, v Vergleichswertformular, b Bescheidzahlen, c eigene Angaben dazu, y Verschenken oder vererben, u unsichere Felder, m Angaben zum Bericht, n Nießbrauch, t Steuer, erg Ergebnisse
+// Je Einheit: s Sachwertformular, e Ertragswertformular, v Vergleichswertformular, b Bescheidzahlen, c eigene Angaben dazu, y Verschenken oder vererben (Seite ausgebaut, Angaben bleiben erhalten), u unsichere Felder, m Angaben zum Bericht, n Nießbrauch, t Steuer, erg Ergebnisse
 const KEY='faelle-v1',FREI={s:'sachwert-v2',e:'ertragswert-v1',v:'vergleichswert-v1',b:'bescheid-v1',c:'bescheid-eigen-v1',y:'schenken-v1',u:'bescheid-unsicher-v1',m:'bericht-v1'};
 const hol=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
 const melde=n=>globalThis.dispatchEvent?.(new Event(n));

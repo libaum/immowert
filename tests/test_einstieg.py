@@ -58,5 +58,9 @@ with sync_playwright() as p:
         page.set_viewport_size({"width": b, "height": 800})
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth&&[...document.querySelectorAll('.tabs button')].every(x=>x.scrollWidth<=x.clientWidth+1)"), b
         if bilder and b == 375: page.screenshot(path=bilder / "einstieg375.png", full_page=True)
+    # Direktsprünge zu den Verfahren
+    for name, m in (("Vergleichswert", "mv"), ("Sachwert", "mr"), ("Ertragswert", "me")):
+        page.click("#v-w"); page.click(f".direkt a:text-is('{name}')"); page.wait_for_selector("#" + m, state="visible")
+    page.goto(page.url.split("#")[0] + "#schenken"); page.reload(); page.wait_for_selector("#mw", state="visible"); assert page.locator("#v-y").count() == 0  # ausgebaute Seite führt zum Einstieg
     assert not errors, errors
 print("Einstieg OK")
